@@ -1,7 +1,8 @@
 # Usability-Evaluation – Auswertung
 
-- **Getestete Version:** https://turnierdino.netlify.app, Tag `v1.0-evaluation` _(TODO: prüfen, ob der Tag gesetzt ist)_
-- **Datum:** _TODO_
+- **Getestete Version:** https://turnierdino.netlify.app, [Commit `7ac333d`](https://github.com/eviandrinker/turnierdino/commit/7ac333d11d32100a457b59e2ddb07c176b7d2a6d)
+- **Datum:** 16.12.2026
+- **Klasse:** WIN.25HS.VZBISa
 - **Ort / Form:** Übung Prototyping (ZHAW), vor Ort, moderiert, gegenseitiges Testen unter Mitstudierenden, ca. 10 Minuten pro Test
 - **Testpersonen:** 4 Mitstudierende (anonymisiert als P01–P04)
 

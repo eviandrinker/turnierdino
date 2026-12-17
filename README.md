@@ -5,13 +5,13 @@
 | Angabe | Inhalt |
 |---|---|
 | Projekttitel | Turnierdino – Turnier-Manager für Plauschturniere |
-| Verfasser/in | Alexander Margraf, _TODO: Klasse_ |
+| Verfasser/in | Alexander Margraf, WIN.25HS.VZBISa |
 | GitHub-Repository | https://github.com/eviandrinker/turnierdino |
 | Aktuelle App | https://turnierdino.netlify.app |
-| Getestete Version | [Turnierdino auf Netlify](https://turnierdino.netlify.app) · Versionsstand noch zu bestätigen |
+| Getestete Version | [Turnierdino auf Netlify](https://turnierdino.netlify.app) · 16.12.2026 · [Commit `7ac333d`](https://github.com/eviandrinker/turnierdino/commit/7ac333d11d32100a457b59e2ddb07c176b7d2a6d) |
 | Testzugänge | _TODO: Testkonto, Zugangsdaten über Moodle_ |
 | Figma / Referenz-Mockup | [docs/mockup/Prototyp.pptx](docs/mockup/Prototyp.pptx) |
-| Weitere Artefakte [Optional] | [KI-Einsatz-Protokoll](docs/ki-einsatz.md) |
+| Weitere Artefakte [Optional] | [KI-Einsatz-Protokoll](ki-einsatz.md) |
 
 ## Inhaltsverzeichnis
 
@@ -105,7 +105,7 @@ _TODO: z. B. Benutzerkonten mit Besitzerrechten, Meine Turniere, Turnier beitret
 - **Commit-Praxis:** Ein Commit pro Funktion, Conventional Commits (`feat:`, `docs:`, `chore:`, `refactor:`)
 
 ## 6. KI-Deklaration
-Im Projekt wurde KI eingesetzt. Laufendes Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md)
+Im Projekt wurde KI eingesetzt. Laufendes Protokoll: [ki-einsatz.md](ki-einsatz.md)
 
 ### 6.1 KI-Tools
 - **Eingesetzte Tools**:
