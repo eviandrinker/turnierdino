@@ -136,7 +136,7 @@
 </script>
 
 <svelte:head><title>{data.tournament.name} – Turnierdino</title></svelte:head>
-<TournamentHeader tournament={data.tournament} status={board.status} {canEdit}
+<TournamentHeader hasMatches={board.matches.length > 0} tournament={data.tournament} status={board.status} {canEdit}
 	winnerName={winnerId ? (names.get(winnerId) ?? '') : null} />
 {#if liveMessage}<p role="status">{liveMessage}</p>{/if}
 {#if data.justRegistered}<p class="notice" role="status">Dein Team ist angemeldet</p>{/if}

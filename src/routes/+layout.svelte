@@ -1,5 +1,6 @@
 <script>
 	import '../app.css';
+	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.svg';
 
 	let { children, data } = $props();
@@ -20,6 +21,9 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
+{#if page.route.id === '/turnier/[id]/praesentation'}
+	<main style="padding:0">{@render children()}</main>
+{:else}
 <header class="container">
 	<a class="brand" href="/" onclick={() => (menuOpen = false)}>
 		<img src="/logo.png" alt="" width="64" height="64" />
@@ -56,6 +60,7 @@
 <main class="container">
 	{@render children()}
 </main>
+{/if}
 
 <style>
 	.user-menu { position: relative; }
