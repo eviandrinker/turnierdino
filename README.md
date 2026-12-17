@@ -92,6 +92,15 @@ Die drei Proto-Personas beschreiben angenommene Nutzungssituationen. Sie sind vo
 ### 3.3 Decide
 
 - **Gewählte Variante & Begründung:** Ich entschied mich für eine Turnier-App, die Erstellung, Teamanmeldung und Durchführung verbindet. Ausschlaggebend waren die einfache Bedienung, die Wahl zwischen Liga, K.-o. und Gruppenphase mit K.-o. sowie der direkte Vergleich von Resultaten und Platzierungen. Die beiden Rückmeldungen bestärkten mich vor allem darin, Spielplan und Tabelle zusammen zu zeigen.
+- **Verworfene und geänderte Ideen:** Die Skizzen der [Wochenabgabe «Methodik»](docs/wochen%C3%BCbungen/Woche%209%20-%20Methodik%20.pdf) (S. 2 und 3) enthalten Ideen, die ich nicht oder anders umgesetzt habe.
+
+| Idee in der Skizze | Entscheid | Begründung |
+|---|---|---|
+| «Schnell-Modus» auf der Startseite | weggelassen | Ein einziger Ablauf ist klarer als zwei Wege zum selben Ziel. |
+| «Turnier importieren» | weggelassen | Teams aus früheren Turnieren zu übernehmen deckt den Hauptnutzen ab. |
+| Teamanmeldung mit Region und Trikotfarbe | nur noch der Teamname | Die Anmeldung geht schneller und erhebt weniger Daten. |
+| Eigene Seite «Turnier-Analyse» | keine eigene Seite | Tabelle und Turniersieger stehen direkt in der Turnieransicht. |
+
 - **End-to-End-Ablauf:** Die SOLL-Journey auf Seite 5 der [Wochenabgabe «Methodik»](docs/wochen%C3%BCbungen/Woche%209%20-%20Methodik%20.pdf) beschreibt vier Stationen aus Sicht der Turnierleitung. Die folgenden Ziele und Risiken stammen aus der Planungsphase. Die letzte Spalte zeigt, wie der heutige Prototyp damit umgeht.
 
 | Station | Ziel und erwartetes Erlebnis | Risiko | Umsetzung im Prototyp |
