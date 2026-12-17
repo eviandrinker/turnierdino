@@ -7,24 +7,25 @@ function paginate(rows, size, title) {
 	}));
 }
 
+export function matchLabel(names, match, side) {
+	const name = names.get(match[`team${side}Id`]);
+	const source = match[`source${side}`];
+	if (name) return name;
+	if (source?.type === 'winner') return `Sieger Spiel ${source.matchNumber}`;
+	if (source?.type === 'group') return `${source.rank}. Gruppe ${source.group}`;
+	return 'Noch offen';
+}
+
 export function presentation(tournament, teams, matches, winnerId) {
 	const names = new Map(teams.map(team => [team.id, team.name]));
 	const days = matchdays(matches);
 	const index = currentMatchday(tournament, matches) - 1;
 	const day = days[index];
 	const next = days[index + 1];
-	function label(match, side) {
-		const name = names.get(match[`team${side}Id`]);
-		const source = match[`source${side}`];
-		if (name) return name;
-		if (source?.type === 'winner') return `Sieger Spiel ${source.matchNumber}`;
-		if (source?.type === 'group') return `${source.rank}. Gruppe ${source.group}`;
-		return 'Noch offen';
-	}
 	function games(round) {
 		return round.matches.map(m => ({
 			info: `${m.scheduledTime} · Feld ${m.field}${m.group ? ' · Gruppe ' + m.group : ''} · Spiel ${m.matchNumber}`,
-			a: label(m, 'A'), b: label(m, 'B'),
+			a: matchLabel(names, m, 'A'), b: matchLabel(names, m, 'B'),
 			score: m.status === 'Beendet' ? `${m.scoreA} : ${m.scoreB}` : '– : –'
 		}));
 	}

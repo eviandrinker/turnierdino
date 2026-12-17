@@ -10,6 +10,12 @@
 		<h1>{tournament.name}</h1>
 		{#if hasMatches}
 			<div class="presentation-tools">
+				<a class="present" href={`/turnier/${tournament.id}/spielplan.pdf`} download>
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+						<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+					</svg>
+					Spielplan als PDF
+				</a>
 				<TournamentQr id={tournament.id} />
 				<a class="present" target="_blank" rel="noopener" href={`/turnier/${tournament.id}/praesentation`}>
 					<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
