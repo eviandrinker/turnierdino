@@ -1,4 +1,5 @@
 <script>
+	import TournamentQr from '#lib/components/TournamentQr.svelte';
 	let { tournament, status, winnerName = null, canEdit = false, hasMatches = false } = $props();
 	const modes = { liga: 'Liga', gruppen_ko: 'Gruppen + K.-o.', ko: 'Nur K.-o.' };
 	const createdDate = $derived(new Intl.DateTimeFormat('de-CH', { timeZone: 'Europe/Zurich' }).format(new Date(tournament.createdAt)));
@@ -9,6 +10,7 @@
 		<h1>{tournament.name}</h1>
 		{#if hasMatches}
 			<div class="presentation-tools">
+				<TournamentQr id={tournament.id} />
 				<a class="present" target="_blank" rel="noopener" href={`/turnier/${tournament.id}/praesentation`}>
 					<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 						<path d="M2 3h20M4 3v13h16V3M12 16v5m-5 0 5-5 5 5"/>
@@ -47,7 +49,7 @@
 <style>
 	.tournament-header { margin-bottom: 32px; }
 	.heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
-	.presentation-tools { display: flex; align-items: center; gap: 4px; }
+	.presentation-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 	button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: inherit; cursor: pointer; anchor-name: --info-button; }
 	button:hover, button:has(+ :popover-open) { background: var(--color-surface); }
 	#presentation-info { width: min(22rem, 100vw - 40px); padding: 18px; border: 1px solid; font-size: .95rem; line-height: 1.5; box-shadow: 0 6px 24px #0001; }

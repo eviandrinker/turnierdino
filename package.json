@@ -21,6 +21,7 @@
 		"vite": "^8.3.8"
 	},
 	"dependencies": {
-		"mongodb": "^7.9.1"
+		"mongodb": "^7.9.1",
+		"qrcode": "^1.5.4"
 	}
 }

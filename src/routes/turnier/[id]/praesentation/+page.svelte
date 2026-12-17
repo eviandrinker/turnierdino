@@ -1,4 +1,5 @@
 <script>
+	import TournamentQr from '#lib/components/TournamentQr.svelte';
 	import { onMount } from 'svelte';
 	import { invalidateAll } from '$app/navigation';
 
@@ -67,6 +68,7 @@
 		<h1>{data.name}</h1>
 		<span role="status">{offline ? 'Aktualisierung unterbrochen' : data.winner ? 'Abgeschlossen' : '● LIVE'}</span>
 		<nav aria-label="Präsentation">
+			<TournamentQr id={data.id} />
 			{#if supported}
 				<button onclick={toggle} aria-label={full ? 'Vollbild verlassen' : 'Vollbild'} title={full ? 'Vollbild verlassen' : 'Vollbild'}>
 					<svg viewBox="0 0 24 24" aria-hidden="true">
@@ -125,7 +127,7 @@
 	img { height: 2.3em; }
 	h1 { margin: 0; flex: 1; max-width: none; font-size: 1.65em; }
 	span, button, a, small, .next { font-size: .75em; font-weight: 650; }
-	nav { display: flex; gap: 8px; }
+	nav { display: flex; flex-wrap: wrap; gap: 8px; }
 	button, a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; gap: .4em; text-decoration: none; }
 	svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; }
 	a { background: black; color: white; padding: .55em 1em; }
