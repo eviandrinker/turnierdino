@@ -325,7 +325,7 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
 - **Nachweise:** [Architekturdiagramm mit Ablauf des 3:1](docs/architektur/system.md), [Netlify-Konfiguration](vite.config.js) und [Resultat-API](src/routes/api/matches/%5Bid%5D/+server.js).
 - **Bezug zur Evaluation:** Nein.
 
-#### 4.2.6 Sicherheit: CodeQL und Login-Sperre
+#### 4.2.6 Sicherheit: CodeQL, Login-Sperre und Sicherheits-Header
 
 - **Beschreibung & Nutzen:** Die App verwaltet Benutzerkonten und nimmt Eingaben von unbekannten Personen entgegen. CodeQL durchsucht den Quellcode nach bekannten Schwachstellenmustern. Die Login-Sperre erschwert das Durchprobieren von Passwörtern: Nach fünf Versuchen ohne Erfolg ist die Anmeldung für diese E-Mail-Adresse fünf Minuten gesperrt.
 - **Abgrenzung zum Mindestumfang:** Die automatisierten Tests prüfen, ob sich die App wie erwartet verhält. Die statische Analyse und die Härtung des Logins richten sich zusätzlich gegen Missbrauch.
@@ -333,10 +333,11 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
   - **CodeQL:** Der [GitHub-Actions-Workflow «CodeQL»](.github/workflows/codeql.yml) analysiert den JavaScript-Code bei jedem Push auf `main`, bei Pull Requests und jeden Montag. `.svelte`-Dateien werden nicht vollständig untersucht, und ein Lauf ohne Befund belegt nicht, dass die App sicher ist.
   - **Login-Sperre:** Eine KI-gestützte Prüfung mit Claude Code fand eine Lücke, die CodeQL nicht gemeldet hatte ([Issue #1](https://github.com/eviandrinker/turnierdino/issues/1)). Die Versuche wurden nur im Arbeitsspeicher gezählt, auf Netlify hat aber jede Function-Instanz ihren eigenen. Jetzt zählt die [Sperre](src/lib/server/login-limiter.js) jeden Versuch vor der Passwortprüfung atomar in MongoDB. Gespeichert wird ein Hash der E-Mail-Adresse, abgelaufene Einträge löscht ein TTL-Index.
   - **Grenze der Sperre:** Wer eine E-Mail-Adresse kennt, kann dieses Konto durch falsche Versuche vorübergehend sperren.
+  - **Sicherheits-Header:** Bei derselben KI-gestützten Prüfung fiel auf, dass keine Sicherheits-Header konfiguriert waren ([Issue #2](https://github.com/eviandrinker/turnierdino/issues/2)). Eine Content Security Policy ([Konfiguration](vite.config.js)) lässt Skripte nur von der eigenen Adresse oder mit dem von SvelteKit vergebenen Nonce zu. Der [Server-Hook](src/hooks.server.js) ergänzt Header, die unter anderem das Einbetten in fremde Seiten verbieten ([Header](src/lib/server/security-headers.js)). Inline-Stile bleiben erlaubt, weil Svelte `style`-Attribute verwendet.
   - **Weitere Vorkehrungen:** Passwörter werden mit scrypt und zufälligem Salt gehasht, von Session-Tokens wird nur der Hash gespeichert ([Kryptofunktionen](src/lib/server/auth-crypto.js)). Das Session-Cookie ist `HttpOnly`, `SameSite=Lax` und ausserhalb der Entwicklung `Secure` ([Cookie](src/lib/server/auth-http.js)). Der Server prüft bei Änderungen die [Berechtigung](src/lib/server/permissions.js), und nach dem Login sind nur [interne Weiterleitungsziele](src/lib/auth-rules.js) erlaubt.
 - **Nachweise:**
   - [CodeQL-Läufe auf GitHub](https://github.com/eviandrinker/turnierdino/actions/workflows/codeql.yml). Der [erste Lauf zum Commit `00b80c5`](https://github.com/eviandrinker/turnierdino/actions/runs/50085047944) war erfolgreich und ergab keine Befunde.
-  - [Tests](tests/auth.test.js) für die Sperre, auch mit zwei Instanzen und 20 parallelen Versuchen (genau fünf werden geprüft), sowie für Hashes, Berechtigungen und Weiterleitungsziele.
+  - [Tests](tests/auth.test.js) für die Sperre, auch mit zwei Instanzen und 20 parallelen Versuchen (genau fünf werden geprüft), sowie für Hashes, Berechtigungen und Weiterleitungsziele. Ein [eigener Test](tests/security-headers.test.js) prüft die Sicherheits-Header.
   - Der Screenshot zeigt die Meldung auf der Login-Seite, sobald die Sperre greift.
 
     <img src="docs/screenshots/erweiterungen/fehlermeldung.png" width="600" alt="Login-Seite mit hellrot hinterlegter Meldung: Zu viele Fehlversuche, die Anmeldung ist für 5 Minuten gesperrt">
