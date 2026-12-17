@@ -301,6 +301,10 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
 - **Abgrenzung zum Mindestumfang:** Ergänzend zur Beschreibung der Datenfelder dokumentiert das Diagramm die Anzahl möglicher Beziehungen, optionale Referenzen und die Wirkung zusammengesetzter Indizes.
 - **Umsetzung:** Das Modell wurde nach der Implementierung aus den Schreibzugriffen und Indexdefinitionen abgeleitet und in Chen-Notation visualisiert. Die ergänzende Feldübersicht zeigt die gespeicherten Referenzen.
 - **Nachweise:** [ER-Diagramm mit Beispielen und Indexübersicht](docs/architektur/datenmodell.md), [Turnierdaten](src/lib/server/db.js) und [Sitzungen](src/lib/server/auth-service.js).
+  - Die Rechtecke zeigen die fünf Collections, die Rauten ihre Beziehungen und die Zahlen die möglichen Anzahlen. Ein Konto ist über «organisiert» mit Turnieren und über «meldet an» mit Teams verbunden. Ein Klick auf das Bild zeigt es in voller Grösse.
+
+    ![ER-Diagramm in Chen-Notation mit users, sessions, tournaments, teams und matches](docs/architektur/er-diagramm/Turnierdino_ER_Chen.png)
+
 - **Bezug zur Evaluation:** Nein.
 
 #### 4.2.5 Systemarchitektur und Ablauf einer Resultateingabe

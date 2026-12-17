@@ -2,7 +2,7 @@
 
 Das ER-Diagramm beschreibt die fünf MongoDB-Collections der implementierten Anwendung. Es zeigt logische Beziehungen über ObjectIds. MongoDB prüft diese Referenzen nicht automatisch wie relationale Fremdschlüssel. Die Anwendung kontrolliert Zuordnung und Berechtigungen bei Änderungen.
 
-![ER-Diagramm in Chen-Notation](Turnierdino_ER_Chen.png)
+![ER-Diagramm in Chen-Notation](er-diagramm/Turnierdino_ER_Chen.png)
 
 Die Rechtecke zeigen die fünf Entitätstypen, die Rauten ihre Beziehungen und die Ellipsen ihre Attribute. Am Beispiel eines Teams wird der Unterschied zwischen Turnierleitung und Teilnahme sichtbar. Eine Person kann ein Turnier organisieren und zugleich ein Team anmelden.
 
