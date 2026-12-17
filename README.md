@@ -78,8 +78,21 @@ Die drei Proto-Personas beschreiben angenommene Nutzungssituationen. Sie sind vo
 
 ### 3.2 Sketch
 
-- **Variantenüberblick:** Die Crazy-8s aus Woche 9 zeigen verschiedene Einstiege und Teilabläufe. Eine Skizze stellt «Turnier erstellen» und das Login in den Mittelpunkt, eine weitere kombiniert Turnierkarten mit einem Suchfeld. Für den Spielbetrieb stehen zwei Perspektiven nebeneinander – die laufende Runde mit Resultaten und Tabelle sowie eine abschliessende Auswertung.
-- **Skizzen:** Das fotografierte Blatt in der [Wochenabgabe «Methodik»](docs/wochen%C3%BCbungen/Woche%209%20-%20Methodik%20.pdf) (S. 2) zeigt ausserdem die Anmeldung, die Wahl des Turnierformats und die manuelle Teamerfassung. Die ausgearbeitete Skizze (S. 3) verbindet die einzelnen Ansichten zu einem Ablauf von der Startseite bis zur Turnierauswertung.
+In Woche 9 habe ich zuerst mit Crazy-8s verschiedene Einstiege und Teilabläufe skizziert und danach einen Ablauf ausgearbeitet.
+
+| Crazy-8s | Ausgearbeitete Skizze |
+|---|---|
+| <img src="docs/methodik/crazy8s.jpg" width="300" alt="Crazy-8s mit Turniererstellung, Turnierkarten mit Suche, Teamanmeldung, Spieltag mit Live-Tabelle, Analyse und Teamerfassung"> | <img src="docs/methodik/skizze-ausgearbeitet.jpg" width="500" alt="Ablauf von der Startseite über Erstellung und Teams bis zu Spieltag mit Live-Tabelle und Analyse"> |
+| Einzelne Ideen für verschiedene Ansichten | Die Ansichten als zusammenhängender Ablauf |
+
+#### Variantenvergleich
+
+Die wichtigsten Unterschiede, nachträglich am 17.12.2026 aus den beiden Blättern zusammengestellt:
+
+| Frage | Varianten | Entscheid und Grund |
+|---|---|---|
+| Womit beginnt die App? | **A:** «Turnier erstellen» im Zentrum<br>**B:** Turnierkarten mit Suche | **A**, weil der Einstieg für die Turnierleitung sofort klar ist. Suche und Beitritt aus B sind über die Kopfzeile erreichbar. |
+| Wie wird ein Turnier erstellt? | **A:** alles in einem Formular (Crazy-8s)<br>**B:** Schritt für Schritt (ausgearbeitete Skizze) | **B**, weil pro Ansicht weniger zu entscheiden ist. In der App sind es drei nummerierte Schritte. |
 
 #### Rückmeldungen aus der Kleinklasse
 
