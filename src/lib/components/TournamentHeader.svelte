@@ -1,4 +1,5 @@
 <script>
+	import Award from '#lib/components/Award.svelte';
 	import TournamentQr from '#lib/components/TournamentQr.svelte';
 	let { tournament, status, winnerName = null, canEdit = false, hasMatches = false } = $props();
 	const modes = { liga: 'Liga', gruppen_ko: 'Gruppen + K.-o.', ko: 'Nur K.-o.' };
@@ -43,12 +44,15 @@
 		<p>{modes[tournament.mode]} · Erstellt am {createdDate} · Start {tournament.startTime ?? 'noch offen'}{tournament.startTime ? ' Uhr' : ''}</p>
 		<span class="status" aria-live="polite">{status}</span>
 	</div>
+	<div class="celebration">
 	{#if winnerName !== null}
 		<div class="winner" role="status">
 			<span class="winner-label">Turniersieger</span>
 			<strong>{winnerName}</strong>
 		</div>
 	{/if}
+	<Award id={tournament.id} title={tournament.name} winner={winnerName} />
+	</div>
 	{#if canEdit && tournament.teamEntry === 'code'}<a href={`/turnier/${tournament.id}/code`}>Code zum Teilen</a>{/if}
 </header>
 
@@ -69,7 +73,9 @@
 	.tournament-meta { display: flex; align-items: center; gap: 12px; font-size: 0.875rem; }
 	.tournament-meta p { margin: 0; }
 	.status { flex-shrink: 0; padding: 4px 8px; background: var(--color-surface); font-weight: 700; }
-	.winner { margin-top: 16px; padding: 16px 20px; border: 1px solid var(--color-text); max-width: 640px; }
+	.celebration { display: flex; align-items: center; gap: 8px; }
+	.celebration:has(.winner) { margin-top: 16px; padding: 16px 12px 16px 20px; border: 1px solid var(--color-text); max-width: 640px; }
+	.winner { flex: 1; min-width: 0; }
 	.winner-label { display: block; margin-bottom: 6px; font-size: 0.75rem; }
 	.winner strong { display: block; font-size: 28px; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; }
 	.tournament-header > a { display: inline-block; margin-top: 8px; font-size: 0.875rem; }

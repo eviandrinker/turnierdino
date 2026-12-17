@@ -108,3 +108,9 @@ Das bestehende Schwarz-Weiss-Design bleibt erhalten (I8). Die Rückmeldungen zum
 Für den Vereinscup aus Aufgabe 3 gilt die Vorgabe, dass jedes Team einmal gegen jedes andere spielt. Genau dieser Satz steht auf der Karte «Liga». Bei vier Teams zeigt die [Vorschau](../../src/lib/tournament-rules.js) sechs Spiele insgesamt und drei Spiele pro Team. So kann die Turnierleitung ihre Auswahl vor dem nächsten Schritt überprüfen.
 
 Die [Tests zur Moduswahl](../../tests/creation-rules.test.js) prüfen die Zahlen für die drei Spielmodi. Ob die Erklärungen verständlich sind, bleibt eine Frage für den Nachtest.
+
+### Siegerehrung nach dem letzten Resultat (I9)
+
+P03 wünschte sich eine Animation für das Siegerteam. Die [Siegerehrung](../../src/lib/components/Award.svelte) startet beim Turnierabschluss auf der Turnierseite und in der Beameransicht. Beim späteren Öffnen eines abgeschlossenen Turniers bleibt das Ergebnis für den Rückblick aus Aufgabe 2 sofort zugänglich. Das Pokalsymbol «Siegerehrung abspielen» spielt die Szene auf dem jeweiligen Gerät erneut ab.
+
+**Vorschlag für den Nachtest** – Das letzte Resultat bei geöffneter Beameransicht erfassen. Erkennt das Publikum das Siegerteam aus der Distanz? Kann die Turnierleitung die Ehrung auf dem Beamer wiederholen und vorzeitig schliessen? Den Ablauf zusätzlich mit reduzierter Bewegung prüfen.

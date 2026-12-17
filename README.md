@@ -74,7 +74,7 @@ Die Foliennummern beziehen sich auf die [23 Seiten des ursprünglichen Entwurfs]
 | 14–17 | Startzeit, Felder und Spieldauer festlegen oder überspringen, Spielplan erstellen | Alle Spieltage als PDF ausgeben (4.1.3) |
 | 18 und 20 | Sechsstelligen Code teilen und damit beitreten | QR-Einladung, offene Turniere und eigene Teilnahmen (4.1.2, 4.1.7) |
 | 19 | Nach einem Turnier suchen | Ergebnisse nach Status filtern und seitenweise anzeigen (4.1.8) |
-| 21–22 | Begegnungen anzeigen, Resultate eintragen und Live-Tabelle ablesen | Spieltage freigeben, automatisch speichern, Korrekturen absichern und Tabelle vergrössern (4.1.9–4.1.12) |
+| 21–22 | Begegnungen anzeigen, Resultate eintragen und Live-Tabelle ablesen | Spieltage freigeben, automatisch speichern, Korrekturen absichern und Tabelle vergrössern (4.1.9–4.1.13) |
 | 21–22 | Turnier am eigenen Gerät verfolgen | Beameransicht und QR-Code für das Publikum (4.1.1, 4.1.2) |
 | 23 | Mit bestehendem Konto anmelden | Konto selbst erstellen und Bearbeitung auf die Turnierleitung begrenzen (4.1.4) |
 
@@ -207,6 +207,14 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
 - **Umsetzung:** «Tabelle vergrössern» öffnet einen Dialog. Bei Abschluss der Liga zählt der erste Tabellenplatz, bei Turnieren mit K.-o.-Phase der Sieg im Final.
 - **Nachweise:** [Tabellendialog und Siegerermittlung](src/routes/turnier/%5Bid%5D/+page.svelte), [Siegeranzeige](src/lib/components/TournamentHeader.svelte) und [Tabellenberechnung](src/lib/standings.js).
 - **Bezug zur Evaluation:** Aufgabe 2 betraf den Sieger eines früheren Turniers. P03 schlug zusätzlich eine Siegeranimation vor (I9). P04 kommentierte das Symbol der Tabellenvergrösserung (I7).
+
+#### 4.1.13 Animierte Siegerehrung
+
+- **Beschreibung & Nutzen:** Sobald das Siegerteam feststeht, zeigen die Turnierseite und die Beameransicht den Turniernamen, einen goldenen Pokal und den Namen des Siegerteams. Die Turnierleitung kann die Ehrung später über das Pokalsymbol erneut abspielen, etwa wenn alle Teams vor der Leinwand versammelt sind.
+- **Abgrenzung zum Mindestumfang:** Die Folien 21 und 22 zeigen den Spielbetrieb. Die Ehrung hebt den Abschluss kurz hervor. Danach bleibt die Siegeranzeige aus Abschnitt 4.1.12 sichtbar.
+- **Umsetzung:** Beim Wechsel vom laufenden zum entschiedenen Turnier öffnet sich ein Dialog. Ein SVG-Pokal steigt auf, Konfetti fliegt von beiden Seiten ins Bild und der Teamname erscheint. Sobald das letzte Konfetti aus dem Bild gefallen ist, schliesst sich der Dialog automatisch. «Schliessen» und Escape beenden ihn früher. Bei reduzierter Bewegung im Betriebssystem erscheint die Ehrung für 5,5 Sekunden ohne Animation.
+- **Nachweise:** [Siegerehrung](src/lib/components/Award.svelte), [Turnierkopf](src/lib/components/TournamentHeader.svelte) und [Beameransicht](src/routes/turnier/%5Bid%5D/praesentation/+page.svelte). Die [Tests](tests/award.test.js) prüfen die [Startbedingung](src/lib/award.js) über mehrere Live-Aktualisierungen hinweg. Ein einzelnes Standbild kann diesen zeitlichen Ablauf nicht abbilden.
+- **Bezug zur Evaluation:** P03 schlug die Animation in der Evaluation vom 16.12.2026 vor (I9). Die Umsetzung entstand danach und wurde noch nicht mit Testpersonen evaluiert.
 
 ### 4.2 Weitere Erweiterungen
 

@@ -1,4 +1,5 @@
 <script>
+	import Award from '#lib/components/Award.svelte';
 	import TournamentQr from '#lib/components/TournamentQr.svelte';
 	import { onMount } from 'svelte';
 	import { invalidateAll } from '$app/navigation';
@@ -83,7 +84,10 @@
 		</nav>
 	</header>
 	{#if message}<p role="alert">{message}</p>{/if}
-	{#if data.winner}<aside>Turniersieger <strong>{data.winner}</strong></aside>{/if}
+	<aside class:finished={!!data.winner}>
+		{#if data.winner}Turniersieger <strong>{data.winner}</strong>{/if}
+		<Award id={data.id} title={data.name} winner={data.winner} />
+	</aside>
 	{#if current}
 		<div class="columns">
 			<section>
@@ -150,7 +154,7 @@
 	:is(th,td):nth-child(2) { text-align: left; width: 100%; }
 	:is(th,td):not(:nth-child(2)) { white-space: nowrap; }
 	.first, aside, button:hover { background: black; color: white; }
-	aside { margin-top: 2vh; padding: 1vh 1em; }
+	aside.finished { flex-wrap: wrap; margin-top: 2vh; padding: 1vh 1em; }
 	aside strong { font-size: 1.65em; }
 	@media (min-width: 850px) { .columns { grid-template-columns: 1.15fr 1fr; } }
 </style>
