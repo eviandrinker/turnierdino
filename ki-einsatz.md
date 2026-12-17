@@ -16,11 +16,27 @@ Grundlage für Kapitel 6 «KI-Deklaration» der README. Wird laufend ergänzt.
 
 | Phase | KI eingesetzt? | Wie |
 |---|---|---|
-| Understand & Define (Woche 8) | ja | Ideen besprochen, Recherche zu bestehenden Tools, Entwurf der Abgabe; Problemräume und Wahl des Themas von mir |
-| Sketch / Mockup (Woche 9–10) | **bewusst nein** | Mockup selbst in PowerPoint erstellt (laut Übung keine KI-Funktionen); nur der Begleittext (Designentscheide, Workflow-Diagramme) mit Claude ausformuliert |
+| Understand & Define (Woche 8) | ja | Ideen besprochen, Recherche zu bestehenden Tools, Entwurf der Abgabe; Problemräume und Wahl des Themas von mir. [Rechercheprompt und Einordnung](#rechercheprompt-woche-8) |
+| Methodik (Woche 9) | ja | Die SOLL-User-Journey wurde mit Unterstützung von Claude (Anthropic) erstellt und anschliessend überprüft. Der Hinweis steht auf Seite 5 der Wochenabgabe. |
+| PowerPoint-Mockup (Woche 10) | keine KI für das Mockup | Mockup selbst in PowerPoint erstellt. Den Begleittext zu Designentscheiden und Workflow-Diagrammen mit Claude ausformuliert. |
 | Prototype (Woche 11 ff.) | ja | Code grösstenteils von Coding-Agenten; Aufträge, Reihenfolge, Produktentscheide und Tests von mir |
-| Dokumentation | ja | README-Entwurf mit Claude, von mir geprüft und ergänzt |
+| Dokumentation | ja | README-Entwurf mit Claude, von mir geprüft und ergänzt. Codex strukturierte die eingereichten Aufgaben aus Woche 8 und 9 für die Projektdokumentation. |
 | Validate (Woche 14) | _TODO_ | _TODO_ |
+
+### Rechercheprompt Woche 8
+
+> Recherchiere im Web, wie ehrenamtliche Organisator:innen in der Schweiz Plauschturniere (z. B. Grümpelturniere) heute planen und durchführen, welche Tools es dafür gibt (z. B. Tournify, TurnierBuilder, Challonge, Excel) und wo deren grösste Schwächen für kleine Vereinsturniere liegen.
+>
+> Fasse das Wesentlichste in genau 5 Sätzen auf Deutsch zusammen:
+> 1. Wie es heute typischerweise gemacht wird.
+> 2. Welche Tools es gibt und was sie können.
+> 3. Was diese Tools kosten bzw. wo die Gratis-Limiten liegen.
+> 4. Die grösste Schwäche oder Lücke für ehrenamtlich organisierte Plauschturniere.
+> 5. Was eine neue Lösung deshalb besser machen könnte.
+>
+> Gib unter den 5 Sätzen die Quellen als Links an und erfinde keine Fakten; was du nicht belegen kannst, kennzeichne als «Vermutung».
+
+Die Antwort nannte unter anderem Excel, Tournify, TurnierBuilder und Challonge. Die vermuteten Hürden bei Kosten und Bedienung flossen als Annahmen in die [Problemraumanalyse](README.md#31-understand--define) ein.
 
 ## Arbeitsweise mit den Coding-Agenten
 

@@ -38,23 +38,68 @@
 
 ## 2. Lösungsidee
 - **Kernfunktionalität:** Turnier in drei Schritten erstellen (Allgemein, Teams, Ablauf) → Spielplan automatisch (Liga, Gruppen + K.-o., Nur K.-o.) → Resultate pro Spieltag eintragen → Live-Tabelle und Turniersieger
-- **Annahmen [Optional]:** _TODO_
+- **Annahmen [Optional]:** Ein automatisch erstellter Spielplan könnte die Vorbereitung gegenüber einer eigenen Excel-Vorlage verkürzen. Eine öffentliche Turnierseite auf dem Handy könnte Rückfragen zu Spielzeiten und Resultaten reduzieren.
 - **Abgrenzung [Optional]:** Keine Bezahlung, keine Schiedsrichterplanung, K.-o. nur mit 4, 8 oder 16 Teams
 
 ## 3. Vorgehen & Artefakte
 
 ### 3.1 Understand & Define
-- **Zielgruppenverständnis:** _TODO: Problemräume, Analyse-Tabelle und HMW aus der Abgabe Woche 8_
-- **Wesentliche Erkenntnisse:** _TODO_
+- **Zielgruppenverständnis:** In Woche 8 betrachtete ich drei Alltagssituationen – ein Plauschturnier organisieren, ein passendes Gericht finden und ungenutzte Smartphone-Apps verwalten. Für das Turnier untersuchte ich, welche Informationen die ehrenamtliche Turnierleitung, die Teams und das Publikum benötigen.
+
+| Nutzergruppe | Bedürfnisse | Kontext und Herausforderungen |
+|---|---|---|
+| Ehrenamtliche Organisator:innen | Mit wenig Zeit und möglichst ohne Zusatzkosten einen Spielplan erstellen, Resultate nachführen und kurzfristig reagieren | Eigene Excel-Vorlagen erfordern Kenntnisse. Auf Papier müssen Ranglisten nachgerechnet werden. Zu prüfen war, wie flexibel bestehende Werkzeuge mit unterschiedlichen Teamzahlen und Spielmodi umgehen. |
+| Teams | Das nächste Spiel und die Länge der Pause kennen | Die Informationen müssen zwischen zwei Spielen schnell auffindbar sein. |
+| Zuschauer:innen | Ergebnisse und Ranglisten auf dem Handy verfolgen, ohne nachfragen zu müssen | Bei einem Aushang muss man immer wieder vor Ort nachsehen. Eine App-Installation oder eine lange Turniersuche kann den Zugang erschweren. |
+
+#### How Might We
+
+1. Wie können wir Organisator:innen, die nur gelegentlich und meist ehrenamtlich Turniere veranstalten, dabei unterstützen, ein Plauschturnier einfach und effizient zu planen und durchzuführen?
+2. Wie können wir Teams ermöglichen, jederzeit einzusehen, wann ihre nächsten Spiele stattfinden und wie lange ihre Pausen dazwischen dauern?
+3. Wie können wir Zuschauer:innen die aktuellen Spielresultate und Ranglisten einfach, übersichtlich und in Echtzeit zugänglich machen?
+
+- **Wesentliche Erkenntnisse:** Die Turnierleitung möchte mit wenig Aufwand planen und Resultate erfassen. Teams brauchen die nächsten Spielzeiten und Pausen, das Publikum aktuelle Ranglisten. Daraus entstand die Idee, Spielplan und Resultate auf einer gemeinsamen Weboberfläche zugänglich zu machen. Die KI-Recherche lieferte Hypothesen zu Kosten und Bedienhürden. Wie verbreitet diese Probleme in Schweizer Vereinen sind, blieb offen.
+
+#### Proto-Personas aus Woche 9
+
+Die drei Proto-Personas beschreiben angenommene Nutzungssituationen. Sie sind von den vier Testpersonen der späteren Evaluation zu unterscheiden.
+
+| Person | Situation | Zentrale Herausforderung |
+|---|---|---|
+| Marco, Vereinsorganisator | Jährliches Grümpelturnier mit 16–24 Teams auf zwei bis drei Plätzen, bisher mit einer Excel-Vorlage | Bei Punktgleichheit möchte er am OK-Tisch schnell erklären können, wer weiterkommt. |
+| Sandra, Sportlehrerin | Acht bis zwölf Klassenteams in einer Doppellektion | Die Planung kostet Spielzeit. Sie möchte keine persönlichen Schülerdaten in fremden Apps erfassen. |
+| Luca, Organisator eines Firmenanlasses | Erstes Plauschturnier mit sechs bis acht Teams | Er braucht Unterstützung bei der Wahl des Formats und kennt Begriffe wie «Direktbegegnung» nicht. |
 
 ### 3.2 Sketch
-- **Variantenüberblick:** _TODO_
-- **Skizzen:** _TODO_
+
+- **Variantenüberblick:** Die Crazy-8s aus Woche 9 zeigen verschiedene Einstiege und Teilabläufe. Eine Skizze stellt «Turnier erstellen» und das Login in den Mittelpunkt, eine weitere kombiniert Turnierkarten mit einem Suchfeld. Für den Spielbetrieb stehen zwei Perspektiven nebeneinander – die laufende Runde mit Resultaten und Tabelle sowie eine abschliessende Auswertung.
+- **Skizzen:** Das fotografierte Blatt in der Wochenabgabe «Methodik» (S. 2) zeigt ausserdem die Anmeldung, die Wahl des Turnierformats und die manuelle Teamerfassung. Die ausgearbeitete Skizze (S. 3) verbindet die einzelnen Ansichten zu einem Ablauf von der Startseite bis zur Turnierauswertung.
+
+#### Rückmeldungen aus der Kleinklasse
+
+| Rückmeldung | Einfluss auf den Entwurf |
+|---|---|
+| Beide Mitstudierenden begrüssten die Kombination aus Spielplan und Live-Tabelle. | Ich behielt die gemeinsame Ansicht bei. So lässt sich nach einem Resultat direkt ablesen, wie sich die Rangliste verändert. |
+| Die erste Rückmeldung betraf die Trennung von Team- und Organisationsaufgaben, fehlende Spaltenüberschriften und eine Bestätigung nach der Anmeldung. | Ich arbeitete die Teamanmeldung und die Turnierverwaltung genauer aus. Für die Tabelle und den Abschluss einer Anmeldung ergaben sich konkrete Hinweise zur Orientierung. |
+| Die zweite Rückmeldung lobte die Formatauswahl und fragte, wer Resultate eingibt und wie Teams beitreten. | Ich präzisierte die Einstellungen bei der Erstellung und den Einstieg für Teams. In der heutigen App darf nur die Turnierleitung Resultate ändern. |
 
 ### 3.3 Decide
-- **Gewählte Variante & Begründung:** _TODO_
-- **End-to-End-Ablauf:** _TODO_
-- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). _TODO: Screenshots_
+
+- **Gewählte Variante & Begründung:** Ich entschied mich für eine Turnier-App, die Erstellung, Teamanmeldung und Durchführung verbindet. Ausschlaggebend waren die einfache Bedienung, die Wahl zwischen Liga, K.-o. und Gruppenphase mit K.-o. sowie der direkte Vergleich von Resultaten und Platzierungen. Die beiden Rückmeldungen bestärkten mich vor allem darin, Spielplan und Tabelle zusammen zu zeigen.
+- **End-to-End-Ablauf:** Die SOLL-Journey auf Seite 5 der Wochenabgabe beschreibt vier Stationen aus Sicht der Turnierleitung. Die folgenden Ziele und Risiken stammen aus der Planungsphase. Die letzte Spalte zeigt, wie der heutige Prototyp damit umgeht.
+
+| Station | Ziel und erwartetes Erlebnis | Risiko | Umsetzung im Prototyp |
+|---|---|---|---|
+| Turnier erstellen | Ohne Vorkenntnisse in zwei Minuten starten | Unklare Begriffe führen zur falschen Moduswahl. | Drei Auswahlkarten erklären die Formate. Die zwei Minuten waren ein Ziel und wurden nicht gemessen. |
+| Teams und Gruppen | Teams zügig erfassen und den Überblick behalten | Doppelte Namen oder zu kleine Gruppen | Die App prüft Namen und Gruppengrössen. Bei Gruppen mit K.-o. verteilt sie die Teams zufällig. |
+| Spielplan generieren | Schnell einen nachvollziehbaren Zeitplan erhalten | Ein Team könnte gleichzeitig auf zwei Feldern eingeplant sein. | Die Planung berücksichtigt die Feldzahl und verhindert parallele Einsätze desselben Teams. |
+| Resultate eintragen | Am OK-Tisch sicher erkennen, ob ein Resultat übernommen wurde | Vertauschte Tore oder Unklarheit bei Punktgleichheit | Der Speicherstatus steht beim Spiel. Die Rangierungsregeln stehen unter der Tabelle. |
+
+Die SOLL-Journey sah einen Speicherbutton und eine Vorschau der Endzeit vor. Die App speichert heute automatisch. Die Vorschau erklärt den Modus und die Spielanzahl beziehungsweise die Runden. Eine Endzeit zeigt sie nicht.
+
+- **Mockup:** In Woche 10 reichte ich den [klickbaren PowerPoint-Prototyp](docs/mockup/Prototyp.pptx) als letzte Wochenabgabe ein. Er konkretisiert die Skizze aus Woche 9. Die Turnierleitung legt zuerst den Modus und die Teamzahl fest, wählt dann die Art der Teamerfassung und bestimmt zum Schluss den zeitlichen Ablauf. Spielplan und Live-Tabelle stehen nebeneinander, sodass nach einer Eingabe die Auswirkung auf die Platzierung sichtbar ist.
+
+Die [PDF-Fassung mit 23 Folien](docs/mockup/Prototyp.pdf) dokumentiert die einzelnen Ansichten. Die Folien 2–17 zeigen die Turniererstellung, die Folien 18–20 das Teilen, Suchen und Beitreten. Die Folien 21 und 22 zeigen die Turnieransicht vor und nach dem ersten Resultat. Folie 23 zeigt das Login.
 
 ### 3.4 Prototype
 
@@ -81,11 +126,11 @@ Die Foliennummern beziehen sich auf die [23 Seiten des ursprünglichen Entwurfs]
 #### 3.4.2. Umsetzung (Technik)
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe), Svelte 5, JavaScript, MongoDB (`mongodb`), `@sveltejs/adapter-netlify`
 - **Tooling:** VS Code, Git/GitHub, MongoDB Atlas und Compass, Netlify, `node:test`
-- **Vorgehen bei der Implementierung:** _TODO_ (KI siehe Kap. 6)
-- **Struktur & Komponenten:** _TODO_
-- **Daten & Schnittstellen:** _TODO_
+- **Vorgehen bei der Implementierung:** Auf die Turniererstellung folgten der Spielbetrieb, die Benutzerkonten und der Beitritt. Nach der Evaluation kamen unter anderem die Beameransicht und der PDF-Export hinzu. Kapitel 6 beschreibt den KI-Einsatz.
+- **Struktur & Komponenten:** Die [Systemarchitektur](docs/architektur/system.md) zeigt den Weg einer Anfrage vom Browser über SvelteKit auf Netlify bis zu MongoDB Atlas. Seiten und API-Routen liegen in `src/routes`, wiederverwendbare Anzeigen in `src/lib/components` und die Datenbankzugriffe in `src/lib/server`.
+- **Daten & Schnittstellen:** Das [ER-Diagramm](docs/architektur/datenmodell.md) zeigt die fünf Collections und ihre Beziehungen. Die Turniererstellung nutzt Formularaktionen. Einzelne Ergebnisse werden mit `PATCH /api/matches/[id]` gespeichert.
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Besondere Entscheidungen:** _TODO_
+- **Besondere Entscheidungen:** Die Tabelle wird aus den beendeten Spielen berechnet. Dadurch wirken sich Korrekturen direkt auf die Rangfolge aus. Die Turnierleitung sieht eine sofortige Vorschau, das Publikum erhält die gespeicherten Resultate durch periodisches Nachladen.
 
 ### 3.5 Validate – Usability-Evaluation
 
@@ -147,7 +192,7 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
 #### 4.1.5 Persönliche Turnierverwaltung und Entwürfe
 
 - **Beschreibung & Nutzen:** Wer die Vorbereitung unterbricht, findet das Turnier unter «Meine Turniere» wieder und kann beim offenen Schritt weiterarbeiten.
-- **Abgrenzung zum Mindestumfang:** Die Folien 2–17 zeigen einen durchgehenden Erstellungsablauf. Die persönliche Übersicht ergänzt diesen um die Wiederaufnahme gespeicherter Entwürfe.
+- **Abgrenzung zum Mindestumfang:** Die Folien 2–17 zeigen einen durchgehenden Erstellungsablauf. «Meine Turniere» war bereits in der SOLL-Journey angedacht. Die Erweiterung besteht in den Statusfiltern und der gezielten Wiederaufnahme beim offenen Erstellungsschritt.
 - **Umsetzung:** Die Übersicht sortiert eigene Turniere nach Status und Erstelldatum. «Weiter bearbeiten» bestimmt aus der gewählten Teamerfassung, der Anzahl erfasster Teams und den Ablaufdaten den nächsten Schritt.
 - **Nachweise:** [Übersicht](src/routes/meine-turniere/+page.svelte), [Sortierung und Zielseite](src/lib/tournament-list.js), [Schrittprüfung](src/lib/tournament-steps.js) und [Tests für unvollständige Turniere](tests/creation-rules.test.js).
 - **Bezug zur Evaluation:** Aufgabe 3 umfasste die Vorbereitung eines Vereinscups. Das Unterbrechen und spätere Fortsetzen wurde dabei nicht gesondert geprüft.
@@ -179,7 +224,7 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
 #### 4.1.9 Spieltag-Navigation und Freigabelogik
 
 - **Beschreibung & Nutzen:** Die Turnierleitung sieht die Begegnungen der laufenden Runde und kann frühere Spieltage gezielt aufrufen.
-- **Abgrenzung zum Mindestumfang:** Auf den Folien 21 und 22 erscheinen alle Begegnungen in einer Liste. Die App fasst Spiele zu Spieltagen zusammen und sperrt künftige Runden.
+- **Abgrenzung zum Mindestumfang:** Auf den Folien 21 und 22 erscheinen alle Begegnungen in einer Liste. Die Skizze aus Woche 9 zeigte bereits einen Spieltagwechsel. Die App ergänzt die serverseitige Freigabe und sperrt künftige Runden, solange Resultate fehlen.
 - **Umsetzung:** In der Gruppenphase bilden die gleich nummerierten Runden aller Gruppen einen Spieltag. Jede K.-o.-Runde folgt als eigener Spieltag. Der Server erlaubt den Wechsel erst, wenn alle bisherigen Begegnungen beendet sind.
 - **Nachweise:** [Spieltag-Tabs](src/lib/components/MatchdayTabs.svelte), [Freigaberegeln](src/lib/matchdays.js) und [Tests der drei Turniermodi](tests/matchdays.test.js).
 - **Bezug zur Evaluation:** In Aufgabe 4 sollten die Testpersonen nach den ersten beiden Resultaten mit den nächsten Begegnungen fortfahren. Alle vier lösten die Gesamtaufgabe.
@@ -243,6 +288,22 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
 - **Umsetzung:** Präfixe wie `feat:`, `docs:` und `refactor:` unterscheiden Funktionen, Dokumentation und interne Umbauten. Die Auswertung verweist auf den konkreten Commit der getesteten Version.
 - **Nachweise:** Die Änderungen für [Präsentationsmodus](https://github.com/eviandrinker/turnierdino/commit/dc86384fc3fa0e031d5f2d9a2e186db9cba87551), [QR-Codes](https://github.com/eviandrinker/turnierdino/commit/7a44b3e833863043b15d2575897b066231cb5f08) und [PDF-Export](https://github.com/eviandrinker/turnierdino/commit/a0215c7bb6c05fc12137ae18365e11c812a42a63) lassen sich einzeln bis zu den betroffenen Dateien und Tests verfolgen. Die verlinkten Änderungen zeigen auch den vollständigen Codeunterschied.
 - **Bezug zur Evaluation:** Der [Teststand vom 16.12.2026](docs/evaluation/auswertung.md) liegt vor diesen drei Erweiterungen. Die damaligen Beobachtungen beziehen sich auf diesen früheren Stand.
+
+#### 4.2.4 ER-Diagramm und Datenintegrität
+
+- **Beschreibung & Nutzen:** Das Modell macht sichtbar, wie ein Konto gleichzeitig ein Turnier organisieren und ein Team anmelden kann. Es erklärt auch, warum ein Final schon vor der Qualifikation beider Teams im Spielplan steht.
+- **Abgrenzung zum Mindestumfang:** Ergänzend zur Beschreibung der Datenfelder dokumentiert das Diagramm die Anzahl möglicher Beziehungen, optionale Referenzen und die Wirkung zusammengesetzter Indizes.
+- **Umsetzung:** Das Modell wurde nach der Implementierung aus den Schreibzugriffen und Indexdefinitionen abgeleitet und als Mermaid-Diagramm versioniert.
+- **Nachweise:** [ER-Diagramm mit Beispielen und Indexübersicht](docs/architektur/datenmodell.md), [Turnierdaten](src/lib/server/db.js) und [Sitzungen](src/lib/server/auth-service.js).
+- **Bezug zur Evaluation:** Die Unterscheidung zwischen Besitz und Teilnahme erklärt, warum für «Alle» zwei Datenquellen zusammengeführt werden müssen (I5).
+
+#### 4.2.5 Systemarchitektur und Ablauf einer Resultateingabe
+
+- **Beschreibung & Nutzen:** Das Diagramm zeigt, wie die Eingabe der Turnierleitung auf die Geräte des Publikums gelangt und wo Verzögerungen entstehen können.
+- **Abgrenzung zum Mindestumfang:** Zusätzlich zur Auflistung der Technologien beschreibt die Analyse die Verteilung von Zuständigkeiten und das Verhalten bei widersprüchlichen Änderungen.
+- **Umsetzung:** Die Architektur wurde nachträglich anhand der Deployment-Konfiguration und des Wegs eines Resultats durch Browser, Server und Datenbank rekonstruiert. Beide Diagramme sind direkt in den verlinkten Markdown-Dateien auf GitHub lesbar.
+- **Nachweise:** [Architekturdiagramm mit Ablauf des 3:1](docs/architektur/system.md), [Netlify-Konfiguration](vite.config.js) und [Resultat-API](src/routes/api/matches/%5Bid%5D/+server.js).
+- **Bezug zur Evaluation:** Das Beispiel greift Aufgabe 4 auf. Es erläutert den technischen Ablauf. Die Verzögerung auf Zuschauergeräten wurde im Test nicht gemessen.
 
 ## 5. Projektorganisation [Optional]
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). `src/routes` (Seiten, API), `src/lib` (Logik, Komponenten), `src/lib/server` (DB, Auth), `tests`, `docs`
