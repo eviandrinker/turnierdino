@@ -84,3 +84,13 @@ test('Unvollständige Turniere können spätere Schritte nicht überspringen', (
 	assert.equal(creationStep({ ...draft, teamEntry: 'manuell', ...defaultSchedule, status: 'Bereit' }, 3), 'teams/manuell');
 	assert.equal(creationStep({ ...draft, teamEntry: 'manuell', status: 'Bereit' }, 4), 'ablauf');
 });
+
+import { modeHelp } from '../src/lib/tournament-rules.js';
+
+test('Modushilfe berücksichtigt Teamzahl und Qualifikation schon ohne Namen', () => {
+	assert.match(modeHelp({mode:'liga', teamCount:4}).detail, /3-mal/);
+	assert.match(modeHelp({mode:'ko', teamCount:8}).detail, /3 Siege/);
+	const groups = {mode:'gruppen_ko', groupCount:2, qualifiersPerGroup:2};
+	assert.match(modeHelp({...groups, teamCount:9}).detail, /4 oder 5 Teams.*besten 2 Teams/);
+	assert.match(modeHelp({...groups, teamCount:4}).detail, /mindestens 3 Teams/);
+});

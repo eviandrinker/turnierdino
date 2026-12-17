@@ -86,3 +86,25 @@ Schweregrad nach Nielsen: 0 = kein Problem, 1 = kosmetisch, 2 = klein, 3 = gross
 
 - Die Testpersonen waren Mitstudierende und nicht die eigentliche Zielgruppe (ehrenamtliche Organisator:innen). Ergebnisse zur Verständlichkeit der Begriffe sind deshalb nur bedingt übertragbar.
 - Eine Testperson fand die Aufgabenstellung teilweise unklar. Für einen nächsten Test die Aufgaben vorher mit einer Person probelesen.
+
+## Umsetzung nach der Evaluation
+
+Die Beobachtungen oben beziehen sich auf den Test vom 16.12.2026. Die folgenden Änderungen wurden danach umgesetzt. Ihre Wirkung wurde noch nicht mit Testpersonen überprüft.
+
+| ID | Änderung | Prüffrage für einen Nachtest |
+|---|---|---|
+| I1 | [Zwei Auswahlkarten](../../src/routes/turnier/%5Bid%5D/teams/+page.svelte) ersetzen «ja» und «nein». Sie erklären, wer die Namen eingibt. | Kann die Person vor dem Weitergehen sagen, wer die Teams erfasst? |
+| I2 | Die [Moduswahl](../../src/routes/turnier/neu/+page.svelte) ersetzt das Dropdown durch drei direkt anwählbare Karten mit je einem Satz. Auf breiten Bildschirmen stehen sie nebeneinander, auf dem Handy untereinander. Die Vorschau nennt passend zur Eingabe die Spiele pro Team, die benötigten Siege oder die Gruppengrössen und Qualifikationsplätze. | Welche Variante wählt die Person für den Vereinscup und wie begründet sie ihre Wahl? |
+| I3 | Der vorhandene Hinweis auf acht Zeichen steht nun direkt am [Passwortlabel](../../src/routes/registrieren/+page.svelte) und bleibt bei Fehlern sichtbar. | Wird die Mindestlänge vor dem ersten Versuch erkannt? |
+| I4 | Auf der [Login-Seite](../../src/routes/login/+page.svelte) hat «Registrieren» einen eigenen Button. | Findet eine neue Person die Kontoerstellung auf Anhieb? |
+| I5 | [Meine Turniere](../../src/routes/meine-turniere/+page.svelte) zeigt unter «Alle» auch Teilnahmen mit Teamnamen. | Findet die Person ihr angemeldetes Team ohne Tabwechsel? |
+| I6 | In [Offene Turniere](../../src/routes/beitreten/+page.svelte) steht ein zentriertes Kreuz neben «Schliessen». | Ist das Symbol auch auf kleinen Bildschirmen klar erkennbar? |
+| I7 | Eine Lupe mit Plus ersetzt den Pfeil neben [Tabelle vergrössern](../../src/routes/turnier/%5Bid%5D/+page.svelte). | Ist die Aktion vor dem Anklicken verständlich? |
+
+Das bestehende Schwarz-Weiss-Design bleibt erhalten (I8). Die Rückmeldungen zum Gesamteindruck fielen unterschiedlich aus.
+
+### Beispiel für die Moduswahl (I2)
+
+Für den Vereinscup aus Aufgabe 3 gilt die Vorgabe, dass jedes Team einmal gegen jedes andere spielt. Genau dieser Satz steht auf der Karte «Liga». Bei vier Teams zeigt die [Vorschau](../../src/lib/tournament-rules.js) sechs Spiele insgesamt und drei Spiele pro Team. So kann die Turnierleitung ihre Auswahl vor dem nächsten Schritt überprüfen.
+
+Die [Tests zur Moduswahl](../../tests/creation-rules.test.js) prüfen die Zahlen für die drei Spielmodi. Ob die Erklärungen verständlich sind, bleibt eine Frage für den Nachtest.

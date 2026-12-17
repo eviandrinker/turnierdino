@@ -9,10 +9,17 @@ const matches = (tournament, filter) => filter === 'running' ? ['Läuft', 'Berei
 	: filter === 'drafts' ? tournament.status === 'Entwurf'
 	: filter === 'completed' ? tournament.status === 'Abgeschlossen' : true;
 
-export function tournamentList(tournaments, filter = 'all') {
+export function tournamentList(tournaments, filter = 'all', participations = []) {
 	const selected = tournamentFilters.some((item) => item.key === filter) ? filter : 'all';
+	const combined = new Map(participations.map(t => [t.id, { ...t, participationOnly: true }]));
+	for (const t of tournaments) {
+		const participation = combined.get(t.id);
+		combined.set(t.id, participation ? { ...t, teamName: participation.teamName } : t);
+	}
 	const counts = Object.fromEntries(tournamentFilters.map(({ key }) => [key, tournaments.filter((t) => matches(t, key)).length]));
-	const items = tournaments.filter((t) => matches(t, selected)).sort((a, b) =>
+	counts.all = combined.size;
+	const source = selected === 'all' ? [...combined.values()] : tournaments;
+	const items = source.filter((t) => matches(t, selected)).sort((a, b) =>
 		(priority[a.status] ?? 4) - (priority[b.status] ?? 4) || new Date(b.createdAt) - new Date(a.createdAt) || a.id.localeCompare(b.id)
 	);
 	return { items, counts, selected };

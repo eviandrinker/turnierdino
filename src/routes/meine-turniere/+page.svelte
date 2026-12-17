@@ -63,11 +63,14 @@
 					<span class="badge">{tournament.status}</span>
 				</div>
 				<p>{modes[tournament.mode]} · {tournament.teamCount} Teams</p>
+				{#if tournament.teamName}<p>Teilnahme · <strong>{tournament.teamName}</strong></p>{/if}
 				<p class="created">Erstellt am {date(tournament.createdAt)}</p>
+				{#if !tournament.participationOnly}
 				<div class="card-actions">
 					{#if tournament.status === 'Entwurf'}<a class="button" href={tournament.href}>Weiter bearbeiten</a>{/if}
 					<button class="delete-button" type="button" aria-label={`Turnier löschen: ${tournament.name}`} onclick={() => confirmDelete(tournament)}>Löschen</button>
 				</div>
+				{/if}
 			</article>
 		{/each}
 	</div>

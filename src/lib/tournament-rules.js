@@ -61,3 +61,28 @@ export function tournamentPreview(input) {
 	if (mode === 'ko') return `${teamCount} Teams → ${rounds(teamCount)}`;
 	return `${teamCount} Teams → ${groupCount} Gruppen → ${rounds(groupCount * qualifiersPerGroup)}`;
 }
+
+export function modeHelp(input) {
+	const { values, errors } = validateTournament(input);
+	const { mode, teamCount, groupCount, qualifiersPerGroup } = values;
+	if (mode === 'liga') {
+		const games = teamCount - 1;
+		return {
+			detail: errors.teamCount ? '' : `Jedes Team spielt ${games === 1 ? 'einmal' : games + '-mal'}.`
+		};
+	}
+	if (mode === 'ko') {
+		const wins = Math.log2(teamCount);
+		return {
+			detail: errors.teamCount ? '' : `${wins} Siege bis zum Titel.`
+		};
+	}
+	const size = Math.floor(teamCount / groupCount);
+	const sizes = teamCount % groupCount ? `${size} oder ${size + 1}` : size;
+	const advance = qualifiersPerGroup === 1 ? 'Das beste Team jeder Gruppe kommt' :
+		`Die besten ${qualifiersPerGroup} Teams jeder Gruppe kommen`;
+	return {
+		detail: errors.groupCount || errors.teamCount || errors.qualifiersPerGroup ||
+			`${sizes} Teams pro Gruppe. ${advance} weiter.`
+	};
+}

@@ -171,7 +171,12 @@
 				</h2>
 				{#if data.tournament.mode !== 'ko'}
 					<button class="expand-table" type="button" aria-haspopup="dialog" aria-controls="standings-dialog"
-						onclick={() => standingsDialog?.showModal()}>Tabelle vergrössern ↗</button>
+						onclick={() => standingsDialog?.showModal()}>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+							<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8m-4-4v8"/>
+						</svg>
+						Tabelle vergrössern
+					</button>
 				{/if}
 			</div>
 			{#if data.tournament.mode === 'ko'}
@@ -233,7 +238,7 @@
 <style>
 	.standings-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 	.standings-heading h2 { margin: 0; }
-	.expand-table { min-height: 44px; border: 0; padding: 0; background: transparent; color: var(--color-text); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+	.expand-table { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border: 0; padding: 0; background: transparent; color: var(--color-text); font-size: 0.75rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 	.expand-table { padding-inline: 8px; transition: background-color 160ms ease, color 160ms ease; }
 	.expand-table:focus-visible { background: var(--color-text); color: var(--color-background); }
 	@media (hover: hover) {

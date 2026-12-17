@@ -1,7 +1,7 @@
 <script>
 	import { enhance } from '$app/forms';
 	import { tick, untrack } from 'svelte';
-	import { validateTournament, tournamentPreview } from '#lib/tournament-rules.js';
+	import { validateTournament, tournamentPreview, modeHelp } from '#lib/tournament-rules.js';
 
 	let { form } = $props();
 	let values = $state(untrack(() => ({
@@ -15,6 +15,12 @@
 	let saving = $state(false);
 	const validation = $derived(validateTournament(values));
 	const errors = $derived({ ...(attempted ? validation.errors : {}), ...serverErrors });
+	const modes = [
+		{ id: 'liga', name: 'Liga', text: 'Jedes Team spielt einmal gegen jedes andere.' },
+		{ id: 'gruppen_ko', name: 'Gruppen + K.-o.', text: 'Die Besten jeder Gruppe spielen um den Titel.' },
+		{ id: 'ko', name: 'Nur K.-o.', text: 'Wer verliert, scheidet sofort aus.' }
+	];
+	const help = $derived(modeHelp(values));
 	const preview = $derived(tournamentPreview(values));
 
 	function edit() {
@@ -81,17 +87,21 @@
 			</div>
 		</div>
 		<div class="field-row">
-			<label for="mode">Modus</label>
+			<span class="mode-label" id="mode-label">Modus</span>
 			<div>
-				<select id="mode" name="mode" bind:value={values.mode} required
-					onchange={(event) => {
-						if (event.currentTarget.value === 'ko' && ![4, 8, 16].includes(Number(values.teamCount))) values.teamCount = 4;
-					}}
-					aria-invalid={!!errors.mode} aria-describedby={errors.mode ? 'mode-error' : undefined}>
-					<option value="liga">Liga</option>
-					<option value="gruppen_ko">Gruppen + K.-o.</option>
-					<option value="ko">Nur K.-o.</option>
-				</select>
+				<div class="modes" role="radiogroup" aria-labelledby="mode-label">
+					{#each modes as mode}
+						<label class="choice">
+							<input type="radio" name="mode" value={mode.id} bind:group={values.mode} required
+								aria-invalid={!!errors.mode} aria-describedby={errors.mode ? 'mode-error' : undefined}
+								onchange={() => {
+									if (mode.id === 'ko' && ![4, 8, 16].includes(Number(values.teamCount))) values.teamCount = 4;
+								}} />
+							<span>{mode.name}</span>
+							<small>{mode.text}</small>
+						</label>
+					{/each}
+				</div>
 				{@render fieldError('mode')}
 			</div>
 		</div>
@@ -135,13 +145,25 @@
 		{/if}
 	</fieldset>
 	<div class="form-footer">
-		<p class="preview" aria-live="polite">{preview || 'Wähle die Teamanzahl und den Modus für eine Vorschau.'}</p>
+		<p class="preview" aria-live="polite">{preview} {help.detail || (preview ? '' : 'Gib die Anzahl Teams für eine Vorschau ein.')}</p>
 		{#if message}<p role="alert">{message}</p>{/if}
 		<button class="button" type="submit" disabled={saving}>{saving ? 'Wird gespeichert …' : 'weiter'}</button>
 	</div>
 </form>
 
 <style>
+	.modes { display: grid; gap: 8px; }
+	.mode-label { font-weight: 600; }
+	.choice { display: grid; grid-template-columns: 16px 1fr; align-content: start; gap: 4px 8px; padding: 12px; border: 1px solid #bbb; cursor: pointer; font-size: .9rem; }
+	.choice:hover, .choice:has(:checked) { border-color: var(--color-text); }
+	.choice:has(:checked) { box-shadow: inset 0 0 0 1px; background: var(--color-surface); }
+	.choice input { width: 16px; height: 16px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--color-text); }
+	.choice small { grid-column: 2; font-weight: 400; color: #555; font-size: .84rem; line-height: 1.35; }
+	@media (min-width: 820px) {
+		.mode-label { padding-top: 14px; }
+		.modes { grid-template-columns: repeat(3, 1fr); }
+		.choice small { grid-column: 1 / -1; }
+	}
 	form { max-width: 800px; }
 	fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 	.field-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; margin-bottom: 28px; }

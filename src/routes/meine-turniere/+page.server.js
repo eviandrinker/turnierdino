@@ -8,7 +8,7 @@ export async function load(event) {
 	const user = requireUser(event);
 	const filter = event.url.searchParams.get('filter');
 	const [own, participations] = await Promise.all([getMyTournaments(user.id), getParticipations(user.id)]);
-	const list = tournamentList(own, filter);
+	const list = tournamentList(own, filter, participations);
 	return {
 		...list, participations,
 		selected: filter === 'teilnahmen' ? 'teilnahmen' : list.selected,

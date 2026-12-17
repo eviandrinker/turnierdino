@@ -16,9 +16,9 @@
 		<label for="email">E-Mail</label>
 		<input class="text-input" id="email" name="email" type="email" autocomplete="email" required maxlength="254" value={form?.values?.email ?? ''} aria-invalid={!!form?.errors?.email} aria-describedby={form?.errors?.email ? 'email-error' : undefined} />
 		{#if form?.errors?.email}<p class="field-error" id="email-error">{form.errors.email}</p>{/if}
-		<label for="password">Passwort</label>
-		<input class="text-input" id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="1024" aria-invalid={!!form?.errors?.password} aria-describedby="password-hint" />
-		<p class="field-error" id="password-hint">{form?.errors?.password ?? 'Mindestens 8 Zeichen.'}</p>
+		<label for="password">Passwort <small>(mindestens 8 Zeichen)</small></label>
+		<input class="text-input" id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="1024" aria-invalid={!!form?.errors?.password} aria-describedby={form?.errors?.password ? 'password-error' : undefined} />
+		{#if form?.errors?.password}<p class="field-error" id="password-error">{form.errors.password}</p>{/if}
 		<label for="passwordRepeat">Passwort wiederholen</label>
 		<input class="text-input" id="passwordRepeat" name="passwordRepeat" type="password" autocomplete="new-password" required minlength="8" maxlength="1024" aria-invalid={!!form?.errors?.passwordRepeat} aria-describedby={form?.errors?.passwordRepeat ? 'repeat-error' : undefined} />
 		{#if form?.errors?.passwordRepeat}<p class="field-error" id="repeat-error">{form.errors.passwordRepeat}</p>{/if}

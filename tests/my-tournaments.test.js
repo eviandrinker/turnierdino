@@ -112,3 +112,19 @@ test('Fremde, nicht angemeldete Benutzer und Turniere ohne Besitzer lösen keine
 		assert.equal(f.stores.tournaments.length, 2);
 	}
 });
+
+test('Alle zeigt Teilnahmen einmal und behält die eigenen Verwaltungsoptionen', () => {
+	const own = { ...tournament('a', 'Bereit', '20'), href: '/own' };
+	const guest = { ...tournament('b', 'Läuft', '21'), teamName: 'Blau' };
+	const entries = [guest, { ...own, href: '/join', teamName: 'Rot' }];
+	const result = tournamentList([own], 'all', entries);
+	assert.equal(result.counts.all, 2);
+	assert.deepEqual(result.items, [{ ...guest, participationOnly: true }, { ...own, teamName: 'Rot' }]);
+	assert.deepEqual(tournamentList([own], 'running', entries).items, [own]);
+});
+
+test('Auch ohne eigene Turniere ist eine Teilnahme unter Alle sichtbar', () => {
+	const result = tournamentList([], 'all', [{ ...tournament('b', 'Bereit', '21'), teamName: 'Blau' }]);
+	assert.equal(result.counts.all, 1);
+	assert.equal(result.items[0].participationOnly, true);
+});

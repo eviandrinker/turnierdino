@@ -111,7 +111,10 @@
 <dialog id="open-tournaments" class="open-modal" bind:this={dialog} aria-labelledby="open-heading" onclose={() => opener?.focus()}>
 	<header class="modal-heading">
 		<h2 id="open-heading">Offene Turniere</h2>
-		<form method="dialog"><button class="button button-secondary" type="submit">Schliessen</button></form>
+		<form method="dialog"><button class="button button-secondary" type="submit">
+			<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+			Schliessen
+		</button></form>
 	</header>
 	<label class="visually-hidden" for="open-search">Nach Turniername suchen</label>
 	<input id="open-search" class="text-input" type="search" placeholder="Nach Name suchen" autocomplete="off" bind:this={searchInput} bind:value={search} />
@@ -143,7 +146,9 @@
 	.digits { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 2vw, 16px); }
 	.digits input { width: 100%; aspect-ratio: 4 / 5; min-height: 56px; border: 2px solid var(--color-text); border-radius: 0; padding: 0; background: var(--color-background); color: var(--color-text); font-size: clamp(1.75rem, 7vw, 3rem); font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; }
 	.digits input[aria-invalid='true'] { border-width: 3px; }
-	form > .button { margin-top: 32px; }
+	.modal-heading { flex-wrap: wrap; }
+	.modal-heading button { gap: 8px; }
+	.join form > .button { margin-top: 32px; }
 	.field-error { margin-top: 16px; }
 	.open-list { display: block; margin-top: 24px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--color-text); font-size: 0.875rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 	.open-modal { width: min(720px, calc(100% - 48px)); max-height: 85dvh; padding: 28px; border: 1px solid var(--color-text); border-radius: 0; background: var(--color-background); color: var(--color-text); overflow-y: auto; }

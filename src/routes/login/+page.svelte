@@ -17,5 +17,11 @@
 		{#if form?.message}<p role="alert">{form.message}</p>{/if}
 		<button class="button" disabled={saving}>{saving ? 'Wird angemeldet …' : 'Anmelden'}</button>
 	</form>
-	<p><a href={`/registrieren?ziel=${encodeURIComponent(data.target)}`}>Noch kein Konto? Registrieren</a></p>
+	<p>Noch kein Konto?</p>
+	<a class="button button-secondary" href={`/registrieren?ziel=${encodeURIComponent(data.target)}`}>Registrieren</a>
 </div>
+
+<style>
+	.account-form > p { margin: 32px 0 8px; }
+	.account-form > a.button { margin-top: 0; }
+</style>
