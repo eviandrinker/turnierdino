@@ -30,7 +30,9 @@
 
 	async function focusError(element) {
 		await tick();
-		element.querySelector('[aria-invalid="true"]')?.focus();
+		const invalid = element.querySelector('[aria-invalid="true"]');
+		const target = invalid?.querySelector('input:checked') ?? invalid?.querySelector('input') ?? invalid;
+		target?.focus();
 	}
 
 	function submit({ cancel, formElement }) {
@@ -89,11 +91,11 @@
 		<div class="field-row">
 			<span class="mode-label" id="mode-label">Modus</span>
 			<div>
-				<div class="modes" role="radiogroup" aria-labelledby="mode-label">
+				<div class="modes" role="radiogroup" aria-labelledby="mode-label" aria-required="true"
+					aria-invalid={!!errors.mode} aria-describedby={errors.mode ? 'mode-error' : undefined}>
 					{#each modes as mode}
 						<label class="choice">
 							<input type="radio" name="mode" value={mode.id} bind:group={values.mode} required
-								aria-invalid={!!errors.mode} aria-describedby={errors.mode ? 'mode-error' : undefined}
 								onchange={() => {
 									if (mode.id === 'ko' && ![4, 8, 16].includes(Number(values.teamCount))) values.teamCount = 4;
 								}} />

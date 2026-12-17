@@ -5,7 +5,7 @@
 
 	let { children, data } = $props();
 	let menuOpen = $state(false);
-	let menuButton;
+	let menuButton = $state();
 
 	function closeMenu(event) {
 		if (event.key === 'Escape' && menuOpen) {
