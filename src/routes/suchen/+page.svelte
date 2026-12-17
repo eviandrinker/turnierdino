@@ -51,14 +51,14 @@
 		timer = setTimeout(() => {
 			if (q.trim() === submitted) return;
 			submitted = q.trim();
-			goto(searchUrl(q, data.query.category), { keepFocus: true, noScroll: true });
+			goto(searchUrl(q, data.query.category), { reset: false });
 		}, 300);
 	}
 	function onSubmit(event) {
 		event.preventDefault();
 		clearTimeout(timer);
 		submitted = q.trim();
-		goto(searchUrl(q, data.query.category), { keepFocus: true, noScroll: true });
+		goto(searchUrl(q, data.query.category), { reset: false });
 	}
 	async function loadMore(section) {
 		if (loadingMore) return;
@@ -97,7 +97,7 @@
 
 	<nav class="filters" aria-label="Turniere filtern">
 		{#each tabs as tab (tab.key)}
-			<a href={searchUrl(data.query.q, tab.key)} data-sveltekit-noscroll data-sveltekit-keepfocus
+			<a href={searchUrl(data.query.q, tab.key)} data-sveltekit-reset="false"
 				class:active={data.query.category === tab.key}
 				aria-current={data.query.category === tab.key ? 'page' : undefined}>{tab.label} ({counts[tab.key]})</a>
 		{/each}
