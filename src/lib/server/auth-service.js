@@ -8,16 +8,16 @@ export class RegistrationError extends Error {
 	constructor(errors) { super('Bitte prüfe deine Angaben.'); this.errors = errors; }
 }
 export function createAuthService(getDb, now = Date.now) {
-	const limiter = createLoginLimiter(now);
+	const limiter = createLoginLimiter(async () => (await authDb()).collection('loginAttempts'), now);
 	let indexes;
 	let dummyHash;
-	const pendingLogins = new Set();
 	async function authDb() {
 		const db = await getDb();
 		indexes ??= Promise.all([
 			db.collection('users').createIndex({ email: 1 }, { unique: true }),
 			db.collection('sessions').createIndex({ tokenHash: 1 }, { unique: true }),
-			db.collection('sessions').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 })
+			db.collection('sessions').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+			db.collection('loginAttempts').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 })
 		]);
 		try { await indexes; } catch (error) { indexes = undefined; throw error; }
 		return db;
@@ -48,19 +48,15 @@ export function createAuthService(getDb, now = Date.now) {
 
 	async function login(emailInput, password) {
 		const email = normalizeEmail(emailInput);
-		if (!email || email.length > 254 || limiter.blocked(email) || pendingLogins.has(email)) return null;
-		if (typeof password !== 'string' || password.length > 1024) { limiter.failed(email); return null; }
-		// Pro E-Mail nur eine gleichzeitige Prüfung, damit parallele Requests die Sperre nicht umgehen.
-		pendingLogins.add(email);
-		try {
-			const db = await authDb();
-			const user = await db.collection('users').findOne({ email });
-			dummyHash ??= hashPassword(createToken());
-			const valid = await verifyPassword(password, user?.passwordHash ?? await dummyHash);
-			if (!user || !valid) { limiter.failed(email); return null; }
-			limiter.clear(email);
-			return createSession(db, user);
-		} finally { pendingLogins.delete(email); }
+		if (!email || email.length > 254 || !(await limiter.attempt(email))) return null;
+		if (typeof password !== 'string' || password.length > 1024) return null;
+		const db = await authDb();
+		const user = await db.collection('users').findOne({ email });
+		dummyHash ??= hashPassword(createToken());
+		const valid = await verifyPassword(password, user?.passwordHash ?? await dummyHash);
+		if (!user || !valid) return null;
+		await limiter.clear(email);
+		return createSession(db, user);
 	}
 
 	async function checkSession(token) {

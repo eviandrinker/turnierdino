@@ -65,23 +65,32 @@ test('Registrierung prüft Name, E-Mail, Passwort und Wiederholung', () => {
 	assert.ok(validateRegistration({ ...input, passwordRepeat: 'different' }).errors.passwordRepeat);
 });
 
-test('Fünf Fehlversuche sperren dieselbe E-Mail für eine Minute', () => {
+test('Fünf Versuche sperren dieselbe E-Mail für eine Minute, ohne sie im Klartext zu speichern', async () => {
 	let time = 100;
-	const limiter = createLoginLimiter(() => time);
-	for (let i = 0; i < 5; i++) { assert.equal(limiter.blocked('DINO@EXAMPLE.COM'), false); limiter.failed('dino@example.com'); }
-	assert.equal(limiter.blocked('Dino@example.com'), true);
-	assert.equal(limiter.blocked('other@example.com'), false);
-	time += 59999; assert.equal(limiter.blocked('dino@example.com'), true);
-	time++; assert.equal(limiter.blocked('dino@example.com'), false);
-	limiter.failed('dino@example.com'); limiter.clear('DINO@example.com');
-	assert.equal(limiter.blocked('dino@example.com'), false);
+	const db = memoryDb();
+	const limiter = createLoginLimiter(async () => db.collection('loginAttempts'), () => time);
+	for (let i = 0; i < 5; i++) assert.equal(await limiter.attempt('dino@example.com'), true);
+	assert.equal(await limiter.attempt('DINO@EXAMPLE.COM'), false);
+	assert.equal(await limiter.attempt('other@example.com'), true);
+	assert.doesNotMatch(JSON.stringify(db.stores.get('loginAttempts')), /example/);
+	time += 59999; assert.equal(await limiter.attempt('dino@example.com'), false);
+	time++; assert.equal(await limiter.attempt('dino@example.com'), true, 'gesperrte Versuche verlängern nichts');
+	await limiter.clear('DINO@example.com');
+	for (let i = 0; i < 5; i++) assert.equal(await limiter.attempt('dino@example.com'), true);
+});
+
+test('Die Sperre gilt über mehrere Instanzen und bei parallelen Versuchen', async () => {
+	const db = memoryDb();
+	const instances = [0, 1].map(() => createLoginLimiter(async () => db.collection('loginAttempts'), () => 0));
+	const allowed = await Promise.all(Array.from({ length: 20 }, (_, i) => instances[i % 2].attempt('dino@example.com')));
+	assert.equal(allowed.filter(Boolean).length, 5);
 });
 
 // In-Memory-DB für Service-Unit-Tests; keine Verbindung zu MongoDB und keine HTTP/E2E-Tests.
 function memoryDb() {
 	const stores = new Map(), indexes = [];
 	const same = (a, b) => a instanceof ObjectId || b instanceof ObjectId ? String(a) === String(b) : a === b;
-	const matches = (row, query) => Object.entries(query).every(([key, value]) => value?.$gt ? row[key] > value.$gt : same(row[key], value));
+	const matches = (row, query) => Object.entries(query).every(([key, value]) => value?.$gt ? row[key] > value.$gt : value?.$lte ? row[key] <= value.$lte : same(row[key], value));
 	return {
 		stores, indexes,
 		collection(name) {
@@ -95,6 +104,13 @@ function memoryDb() {
 					rows.push(row);
 				},
 				async findOne(query) { return rows.find((row) => matches(row, query)) ?? null; },
+				async findOneAndUpdate(query, { $inc, $setOnInsert }) {
+					let row = rows.find((item) => matches(item, query));
+					if (!row) rows.push(row = { ...query, ...$setOnInsert, count: 0 });
+					row.count += $inc.count;
+					return { ...row };
+				},
+				async updateOne(query, { $set }) { Object.assign(rows.find((item) => matches(item, query)) ?? {}, $set); },
 				async deleteOne(query) { const i = rows.findIndex((row) => matches(row, query)); if (i !== -1) rows.splice(i, 1); }
 			};
 		}
