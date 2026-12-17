@@ -292,8 +292,9 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
 
 - **Beschreibung & Nutzen:** Wiederholbare Prüfungen helfen, unbeabsichtigte Änderungen an Spielplänen, Resultaten und Tabellen vor der Veröffentlichung zu erkennen.
 - **Abgrenzung zum Mindestumfang:** Neben der Evaluation mit Personen werden fachliche Grenzfälle bei jeder erneuten Ausführung mit denselben Eingabedaten geprüft.
-- **Umsetzung:** JavaScript-Tests mit `node:test` vergleichen berechnete und erwartete Ergebnisse. Der Befehl `node --test tests/*.test.js` führt die gesamte Suite aus.
+- **Umsetzung:** JavaScript-Tests mit `node:test` vergleichen berechnete und erwartete Ergebnisse. Der Befehl `node --test tests/*.test.js` führt die gesamte Suite aus. Der [GitHub-Actions-Workflow «CI»](.github/workflows/ci.yml) wiederholt diese Prüfung bei jedem Push auf `main` und bei Pull Requests. Er installiert die Abhängigkeiten mit `npm ci`, führt die Tests aus und erstellt den Produktionsbuild mit Node 22, derselben Version wie auf Netlify. Für den Build erhält er Platzhalter statt echter Zugangsdaten. Der Workflow meldet Fehler, hält das Deployment auf Netlify aber nicht an.
 - **Nachweise:** Die ausführbaren Testfälle für [Spielpläne](tests/schedule.test.js), [Resultatkorrekturen](tests/results.test.js) und [Tabellen](tests/standings.test.js) enthalten die Eingaben und erwarteten Ergebnisse. Damit lassen sich auch seltene Fälle reproduzieren. Die zugehörige Logik liegt in [schedule.js](src/lib/server/schedule.js), [results.js](src/lib/server/results.js) und [standings.js](src/lib/standings.js).
+  - [Workflow-Datei](.github/workflows/ci.yml) und [Läufe auf GitHub](https://github.com/eviandrinker/turnierdino/actions/workflows/ci.yml). Der [erste Lauf zum Commit `d726c98`](https://github.com/eviandrinker/turnierdino/actions/runs/50084804634) war erfolgreich.
 - **Bezug zur Evaluation:** Nein.
 
 #### 4.2.3 Strukturierte Versionsverwaltung
@@ -324,6 +325,14 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
 - **Nachweise:** [Architekturdiagramm mit Ablauf des 3:1](docs/architektur/system.md), [Netlify-Konfiguration](vite.config.js) und [Resultat-API](src/routes/api/matches/%5Bid%5D/+server.js).
 - **Bezug zur Evaluation:** Nein.
 
+#### 4.2.6 Sicherheitsanalyse mit CodeQL
+
+- **Beschreibung & Nutzen:** Die App verwaltet Benutzerkonten und nimmt Eingaben von unbekannten Personen entgegen. CodeQL durchsucht den Quellcode automatisch nach bekannten Schwachstellenmustern, etwa Injection, und zeigt die betroffene Stelle.
+- **Abgrenzung zum Mindestumfang:** Die automatisierten Tests prüfen, ob sich die App wie erwartet verhält. Die statische Analyse sucht zusätzlich nach Sicherheitsmustern, für die kein Testfall geschrieben wurde.
+- **Umsetzung:** Der [GitHub-Actions-Workflow «CodeQL»](.github/workflows/codeql.yml) analysiert den JavaScript-Code bei jedem Push auf `main`, bei Pull Requests und jeden Montag. Die Befunde erscheinen auf GitHub unter «Security → Code scanning». Die Analyse hat Grenzen: `.svelte`-Dateien werden nicht vollständig untersucht, und ein Lauf ohne Befund belegt nicht, dass die App sicher ist. Die [Berechtigungstests](tests/auth.test.js) bleiben deshalb nötig.
+- **Nachweise:** [Workflow-Datei](.github/workflows/codeql.yml) und [Läufe auf GitHub](https://github.com/eviandrinker/turnierdino/actions/workflows/codeql.yml). Der [erste Lauf zum Commit `00b80c5`](https://github.com/eviandrinker/turnierdino/actions/runs/50085047944) war erfolgreich und ergab keine Befunde.
+- **Bezug zur Evaluation:** Nein.
+
 ## 5. Projektorganisation [Optional]
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). `src/routes` (Seiten, API), `src/lib` (Logik, Komponenten), `src/lib/server` (DB, Auth), `tests`, `docs`
 - **Issue-Management:** Die [Issue-Liste](docs/evaluation/auswertung.md#issue-liste) verbindet jede Beobachtung mit einer anonymisierten Quelle, dem Schweregrad und dem Entscheid. Die Änderungen I1–I7 sind in `aa91940` zusammengefasst. I8 blieb bewusst unverändert. Die optionale Siegerehrung I9 folgte separat in `a1307c0`.
@@ -337,7 +346,7 @@ Im Projekt wurde KI eingesetzt. Laufendes Protokoll: [ki-einsatz.md](ki-einsatz.
   - Claude (Anthropic), Chat, Claude Opus 5.5: Ideenfindung, Recherche, Prompts, Fehlersuche, Textentwürfe
   - OpenAI Codex in VS Code, GPT-6 Astra (light): Implementierung
   - Claude Code, Claude Opus 5.5 (medium): Implementierung
-  - Claude Code, Claude Sonnet 5.5: Überarbeitung der Dokumentation
+  - Claude Code, Claude Sonnet 5.5: Überarbeitung der Dokumentation, GitHub-Actions-Workflows für CI und CodeQL
   - ChatGPT (chatgpt.com), GPT-6: Logo
 - **Zweck & Umfang:** KI unterstützte die Recherche, die SOLL-Journey, das Logo und die Dokumentation. Coding-Agenten erstellten grosse Teile der Svelte-Komponenten, der Serverlogik und der automatisierten Tests. Sie überarbeiteten auch bestehenden Code und halfen bei der Fehlersuche.
 - **Eigene Leistung (Abgrenzung):** Ich wählte das Problem, erstellte die Skizzen und das PowerPoint-Mockup, legte die Abläufe fest und entschied über die Gestaltung. Ich führte die Evaluation durch, priorisierte die Rückmeldungen und verantwortete die manuellen Prüfungen und die Freigabe der Änderungen.

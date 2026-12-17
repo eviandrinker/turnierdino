@@ -11,7 +11,7 @@ Grundlage für Kapitel 6 «KI-Deklaration» der README. Wird laufend ergänzt.
 | Claude (Anthropic), Chat | Claude Opus 5.5 | Ideenfindung, Recherche, Aufträge für die Coding-Agenten formulieren, Fehlersuche, Textentwürfe (Abgaben, README) |
 | OpenAI Codex in VS Code | GPT-6 Astra, Stufe light | Implementierung |
 | Claude Code | Claude Opus 5.5, Stufe medium | Implementierung, hat abgebrochene Arbeit von Codex fortgesetzt |
-| Claude Code | Claude Sonnet 5.5 | Überarbeitung der Dokumentation (Erweiterungen gestrafft, Screenshots eingebunden) |
+| Claude Code | Claude Sonnet 5.5 | Überarbeitung der Dokumentation (Erweiterungen gestrafft, Screenshots eingebunden), GitHub-Actions-Workflows für CI und CodeQL |
 | ChatGPT (chatgpt.com) | GPT-6, Bildgenerierung | Dino-Logo |
 ## KI nach Phase
 
