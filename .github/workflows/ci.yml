@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    name: Tests und Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # gleiche Version wie in netlify.toml
+          node-version: 22
+          cache: npm
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Tests ausführen
+        run: node --test tests/*.test.js
+
+      - name: Produktionsbuild erstellen
+        run: npm run build
+        env:
+          # Platzhalter ohne Zugangsdaten: der Build verlangt die Variablen, verbindet sich aber nicht
+          DB_URI: mongodb://localhost:27017
+          DB_NAME: turnierdino-ci
