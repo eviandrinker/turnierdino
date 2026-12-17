@@ -56,7 +56,7 @@ Für die Aufgaben 2 bis 5 sind die Abschlusszahlen dokumentiert. Für die Regist
 | 5 Bei einem anderen Verein mitmachen | 4 / 4 | keine |
 
 Zeitbedarf pro Aufgabe wurde nicht gemessen.
-_TODO: prüfen, ob P01 bei Aufgabe 3 oder 4 Hilfe brauchte; falls ja, «mit Hilfe» vermerken._
+P01 benötigte kurz Unterstützung. Die genaue Aufgabe ist nicht dokumentiert. Die Abschlusszahlen schliessen auch Lösungen mit Hilfe ein.
 
 ## Issue-Liste
 

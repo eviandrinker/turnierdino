@@ -2,6 +2,13 @@
 
 Das ER-Diagramm beschreibt die fünf MongoDB-Collections der implementierten Anwendung. Es zeigt logische Beziehungen über ObjectIds. MongoDB prüft diese Referenzen nicht automatisch wie relationale Fremdschlüssel. Die Anwendung kontrolliert Zuordnung und Berechtigungen bei Änderungen.
 
+![ER-Diagramm in Chen-Notation](Turnierdino_ER_Chen.png)
+
+Die Rechtecke zeigen die fünf Entitätstypen, die Rauten ihre Beziehungen und die Ellipsen ihre Attribute. Am Beispiel eines Teams wird der Unterschied zwischen Turnierleitung und Teilnahme sichtbar. Eine Person kann ein Turnier organisieren und zugleich ein Team anmelden.
+
+<details>
+<summary>Technische Feldübersicht mit Referenzen und optionalen Beziehungen</summary>
+
 ```mermaid
 erDiagram
     users ||..o{ sessions : "nutzt"
@@ -76,6 +83,8 @@ erDiagram
 ```
 
 **Leseschlüssel** – PK bezeichnet die Dokument-ID, FK eine Referenz und UK einen eindeutigen Einzelwert. Ein Kreis steht für eine optionale Zuordnung, der verzweigte Linienabschluss für mehrere Dokumente. Die Feldtypen beschreiben den befüllten Zustand. In Entwürfen können Angaben fehlen oder leer sein.
+
+</details>
 
 ## Warum sind einige Beziehungen optional?
 

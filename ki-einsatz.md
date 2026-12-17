@@ -2,7 +2,7 @@
 
 Grundlage für Kapitel 6 «KI-Deklaration» der README. Wird laufend ergänzt.
 
-> _Entwurf: Formulierungen in eigenen Worten anpassen, TODO-Stellen ergänzen._
+
 
 ## Eingesetzte Tools
 
@@ -11,6 +11,7 @@ Grundlage für Kapitel 6 «KI-Deklaration» der README. Wird laufend ergänzt.
 | Claude (Anthropic), Chat | Claude Opus 5.5 | Ideenfindung, Recherche, Aufträge für die Coding-Agenten formulieren, Fehlersuche, Textentwürfe (Abgaben, README) |
 | OpenAI Codex in VS Code | GPT-6 Astra, Stufe light | Implementierung |
 | Claude Code | Claude Opus 5.5, Stufe medium | Implementierung, hat abgebrochene Arbeit von Codex fortgesetzt |
+| Claude Code | Claude Sonnet 5.5 | Überarbeitung der Dokumentation (Erweiterungen gestrafft, Screenshots eingebunden) |
 | ChatGPT (chatgpt.com) | GPT-6, Bildgenerierung | Dino-Logo |
 ## KI nach Phase
 
@@ -21,7 +22,7 @@ Grundlage für Kapitel 6 «KI-Deklaration» der README. Wird laufend ergänzt.
 | PowerPoint-Mockup (Woche 10) | keine KI für das Mockup | Mockup selbst in PowerPoint erstellt. Den Begleittext zu Designentscheiden und Workflow-Diagrammen mit Claude ausformuliert. |
 | Prototype (Woche 11 ff.) | ja | Code grösstenteils von Coding-Agenten; Aufträge, Reihenfolge, Produktentscheide und Tests von mir |
 | Dokumentation | ja | README-Entwurf mit Claude, von mir geprüft und ergänzt. Codex strukturierte die eingereichten Aufgaben aus Woche 8 und 9 für die Projektdokumentation. |
-| Validate (Woche 14) | _TODO_ | _TODO_ |
+| Validate (Woche 14) | ja | Ich führte die Tests mit Mitstudierenden durch. Codex bereitete die bereitgestellten Aufgaben und Beobachtungen für die Dokumentation auf und setzte die ausgewählten Verbesserungen um. |
 
 ### Rechercheprompt Woche 8
 
@@ -83,7 +84,7 @@ Die Antwort nannte unter anderem Excel, Tournify, TurnierBuilder und Challonge. 
 - **Lehre:** Grosse Aufträge von Anfang an aufteilen; seither enthält jeder Auftrag Haltepunkte.
 
 ### Agentenwechsel: Codex brach ab, zweiter Agent machte weiter
-- **Situation:** Bei «Turnier beitreten» brach Codex ab. _TODO: zweiter Agent_ übernahm, prüfte den vorhandenen Stand und ergänzte die fehlenden Teile.
+- **Situation:** Bei «Turnier beitreten» brach Codex ab. Claude Code übernahm, prüfte den vorhandenen Stand und ergänzte die fehlenden Teile.
 - **Beobachtung:** Der zweite Agent gab offen an, was die Tests **nicht** abdecken (API-Endpunkt, gleichzeitige Anmeldungen).
 - **Reaktion:** Diese Punkte selbst mit zwei Konten im Browser getestet.
 
@@ -109,4 +110,3 @@ Die Antwort nannte unter anderem Excel, Tournify, TurnierBuilder und Challonge. 
 - `AGENTS.md` von Anfang an ausführlich anlegen, nicht erst nach dem ersten Problem
 - Aufträge von Beginn an klein halten und Haltepunkte einbauen
 - Dieses Protokoll laufend führen statt im Nachhinein zu rekonstruieren
-- _TODO: eigene Punkte ergänzen_
