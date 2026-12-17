@@ -5,7 +5,7 @@ import { hashPassword, verifyPassword, hashToken, createToken } from '../src/lib
 import { safeTarget, normalizeEmail, validateRegistration } from '../src/lib/auth-rules.js';
 import { assertOwner, isOwner, PermissionError } from '../src/lib/server/permissions.js';
 import { createLoginLimiter } from '../src/lib/server/login-limiter.js';
-import { createAuthService, SESSION_SECONDS } from '../src/lib/server/auth-service.js';
+import { createAuthService, SESSION_SECONDS, LoginBlockedError } from '../src/lib/server/auth-service.js';
 
 test('scrypt: zufälliges Salt und richtiger/falscher Passwortvergleich', async () => {
 	const password = 'Dino-Passwort äöü!';
@@ -65,7 +65,7 @@ test('Registrierung prüft Name, E-Mail, Passwort und Wiederholung', () => {
 	assert.ok(validateRegistration({ ...input, passwordRepeat: 'different' }).errors.passwordRepeat);
 });
 
-test('Fünf Versuche sperren dieselbe E-Mail für eine Minute, ohne sie im Klartext zu speichern', async () => {
+test('Fünf Versuche sperren dieselbe E-Mail für fünf Minuten, ohne sie im Klartext zu speichern', async () => {
 	let time = 100;
 	const db = memoryDb();
 	const limiter = createLoginLimiter(async () => db.collection('loginAttempts'), () => time);
@@ -73,7 +73,7 @@ test('Fünf Versuche sperren dieselbe E-Mail für eine Minute, ohne sie im Klart
 	assert.equal(await limiter.attempt('DINO@EXAMPLE.COM'), false);
 	assert.equal(await limiter.attempt('other@example.com'), true);
 	assert.doesNotMatch(JSON.stringify(db.stores.get('loginAttempts')), /example/);
-	time += 59999; assert.equal(await limiter.attempt('dino@example.com'), false);
+	time += 299999; assert.equal(await limiter.attempt('dino@example.com'), false);
 	time++; assert.equal(await limiter.attempt('dino@example.com'), true, 'gesperrte Versuche verlängern nichts');
 	await limiter.clear('DINO@example.com');
 	for (let i = 0; i < 5; i++) assert.equal(await limiter.attempt('dino@example.com'), true);
@@ -151,7 +151,7 @@ test('Login gibt bei falschen/unbekannten Konten null zurück und respektiert di
 	await assert.rejects(auth.register({ ...input, email: 'DINO@example.com' }), (error) => !!error.errors.email);
 	assert.equal(await auth.login('unknown@example.com', input.password), null);
 	for (let i = 0; i < 5; i++) assert.equal(await auth.login(input.email, 'wrong'), null);
-	assert.equal(await auth.login(input.email, input.password), null);
-	time = 60000;
+	await assert.rejects(auth.login(input.email, input.password), (error) => error instanceof LoginBlockedError && /5 Minuten/.test(error.message));
+	time = 300000;
 	assert.ok(await auth.login(input.email, input.password));
 });

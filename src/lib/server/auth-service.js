@@ -1,11 +1,14 @@
 import { ObjectId } from 'mongodb';
 import { hashPassword, verifyPassword, createToken, hashToken } from './auth-crypto.js';
 import { normalizeEmail, validateRegistration } from '../auth-rules.js';
-import { createLoginLimiter } from './login-limiter.js';
+import { createLoginLimiter, BLOCK_MESSAGE } from './login-limiter.js';
 
 export const SESSION_SECONDS = 30 * 24 * 60 * 60;
 export class RegistrationError extends Error {
 	constructor(errors) { super('Bitte prüfe deine Angaben.'); this.errors = errors; }
+}
+export class LoginBlockedError extends Error {
+	constructor() { super(BLOCK_MESSAGE); }
 }
 export function createAuthService(getDb, now = Date.now) {
 	const limiter = createLoginLimiter(async () => (await authDb()).collection('loginAttempts'), now);
@@ -48,7 +51,8 @@ export function createAuthService(getDb, now = Date.now) {
 
 	async function login(emailInput, password) {
 		const email = normalizeEmail(emailInput);
-		if (!email || email.length > 254 || !(await limiter.attempt(email))) return null;
+		if (!email || email.length > 254) return null;
+		if (!(await limiter.attempt(email))) throw new LoginBlockedError();
 		if (typeof password !== 'string' || password.length > 1024) return null;
 		const db = await authDb();
 		const user = await db.collection('users').findOne({ email });

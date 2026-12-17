@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { normalizeEmail } from '../auth-rules.js';
 
 export const MAX_ATTEMPTS = 5;
-export const BLOCK_MS = 60000;
+export const BLOCK_MS = 5 * 60000;
+export const BLOCK_MESSAGE = `Zu viele Fehlversuche. Die Anmeldung ist für ${BLOCK_MS / 60000} Minuten gesperrt.`;
 
 // Die Versuche liegen in der Datenbank, weil Netlify mehrere kurzlebige Instanzen startet.
 // Ein Zähler im Arbeitsspeicher würde dort nur die eigene Instanz schützen.

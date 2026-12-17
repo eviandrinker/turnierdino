@@ -1,6 +1,6 @@
 # Datenmodell von Turnierdino
 
-Das ER-Diagramm beschreibt die fünf MongoDB-Collections der implementierten Anwendung. Es zeigt logische Beziehungen über ObjectIds. MongoDB prüft diese Referenzen nicht automatisch wie relationale Fremdschlüssel. Die Anwendung kontrolliert Zuordnung und Berechtigungen bei Änderungen.
+Das ER-Diagramm beschreibt die fünf MongoDB-Collections der implementierten Anwendung. Es zeigt logische Beziehungen über ObjectIds. Nicht dargestellt ist die technische Collection `loginAttempts`: Sie zählt Anmeldeversuche pro gehashter E-Mail-Adresse, hat keine Beziehungen und wird über einen TTL-Index aufgeräumt. MongoDB prüft diese Referenzen nicht automatisch wie relationale Fremdschlüssel. Die Anwendung kontrolliert Zuordnung und Berechtigungen bei Änderungen.
 
 ![ER-Diagramm in Chen-Notation](er-diagramm/Turnierdino_ER_Chen.png)
 

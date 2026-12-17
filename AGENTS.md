@@ -44,7 +44,7 @@ node --test tests/*.test.js  # alle Tests
 - `tournaments`: Name, Modus (`liga` | `gruppen_ko` | `ko`), Teamzahl, Gruppen, Ablauf, Status (`Entwurf` | `Bereit` | `Läuft` | `Abgeschlossen`), `ownerId`, `teamEntry`, `joinCode`, `currentRound`
 - `teams`: `tournamentId`, Name, Gruppe, `registeredBy`
 - `matches`: `tournamentId`, Nummer, Phase, Gruppe, Runde, Teams, Herkunft (bei K.-o.), Zeit, Feld, Resultat, Status
-- `users`, `sessions`
+- `users`, `sessions`, `loginAttempts` (Login-Sperre)
 - Die Tabelle wird **nie gespeichert**, sondern immer aus `matches` berechnet (`src/lib/standings.js`)
 
 ## Regeln
@@ -64,7 +64,7 @@ node --test tests/*.test.js  # alle Tests
 
 ### Oberfläche
 - Alle Texte auf **Deutsch** mit Schweizer Rechtschreibung (ss statt ß)
-- Stil: schwarz-weiss, eckige Buttons und Felder (`border-radius: 0`), viel Weissraum, Systemschrift; Grün/Rot nur für Team hinzufügen/entfernen
+- Stil: schwarz-weiss, eckige Buttons und Felder (`border-radius: 0`), viel Weissraum, Systemschrift; Grün/Rot nur für Team hinzufügen/entfernen, Rot auch für die Fehlermeldung beim Login
 - **Mobile-first**, Touch-Flächen mind. 44 px, sichtbarer Tastaturfokus
 - Feedback bei jeder Aktion: Fehler direkt beim Feld, Erfolgsmeldungen, leere Zustände mit Hinweis
 

@@ -161,7 +161,7 @@ Die Foliennummern beziehen sich auf die [23 Seiten des ursprünglichen Entwurfs]
 - **Spieltage und Freigabe:** Die [Spieltag-Tabs](src/lib/components/MatchdayTabs.svelte) greifen den Spieltagwechsel aus der Skizze von Woche 9 auf. In der Gruppenphase bilden die gleich nummerierten Runden aller Gruppen einen Spieltag, jede K.-o.-Runde folgt als eigener. Der Server gibt den nächsten Spieltag erst frei, wenn alle bisherigen Begegnungen beendet sind ([Freigaberegeln](src/lib/matchdays.js), [Tests der drei Modi](tests/matchdays.test.js)).
 - **Resultatkorrekturen:** Ändert sich der Sieger eines Halbfinals, wird der Platz im offenen Final neu bestimmt. Ist das abhängige Spiel schon beendet, lehnt der Server die Korrektur ab ([Resultatlogik](src/lib/server/results.js), [Tests](tests/results.test.js)).
 - **Struktur & Komponenten:** Die [Systemarchitektur](docs/architektur/system.md) zeigt den Weg einer Anfrage vom Browser über SvelteKit auf Netlify bis zu MongoDB Atlas. Seiten und API-Routen liegen in `src/routes`, wiederverwendbare Anzeigen in `src/lib/components` und die Datenbankzugriffe in `src/lib/server`.
-- **Daten & Schnittstellen:** Das [ER-Diagramm](docs/architektur/datenmodell.md) zeigt die fünf Collections und ihre Beziehungen. Die Turniererstellung nutzt Formularaktionen. Einzelne Ergebnisse werden mit `PATCH /api/matches/[id]` gespeichert.
+- **Daten & Schnittstellen:** Das [ER-Diagramm](docs/architektur/datenmodell.md) zeigt die fünf fachlichen Collections und ihre Beziehungen. Dazu kommt die technische Collection `loginAttempts` für die Login-Sperre (4.2.6). Die Turniererstellung nutzt Formularaktionen. Einzelne Ergebnisse werden mit `PATCH /api/matches/[id]` gespeichert.
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge).
 - **Besondere Entscheidungen:** Die Tabelle wird aus den beendeten Spielen berechnet. Dadurch wirken sich Korrekturen direkt auf die Rangfolge aus. Die Turnierleitung sieht eine sofortige Vorschau, das Publikum erhält die gespeicherten Resultate durch periodisches Nachladen.
 
@@ -325,12 +325,22 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
 - **Nachweise:** [Architekturdiagramm mit Ablauf des 3:1](docs/architektur/system.md), [Netlify-Konfiguration](vite.config.js) und [Resultat-API](src/routes/api/matches/%5Bid%5D/+server.js).
 - **Bezug zur Evaluation:** Nein.
 
-#### 4.2.6 Sicherheitsanalyse mit CodeQL
+#### 4.2.6 Sicherheit: CodeQL und Login-Sperre
 
-- **Beschreibung & Nutzen:** Die App verwaltet Benutzerkonten und nimmt Eingaben von unbekannten Personen entgegen. CodeQL durchsucht den Quellcode automatisch nach bekannten Schwachstellenmustern, etwa Injection, und zeigt die betroffene Stelle.
-- **Abgrenzung zum Mindestumfang:** Die automatisierten Tests prüfen, ob sich die App wie erwartet verhält. Die statische Analyse sucht zusätzlich nach Sicherheitsmustern, für die kein Testfall geschrieben wurde.
-- **Umsetzung:** Der [GitHub-Actions-Workflow «CodeQL»](.github/workflows/codeql.yml) analysiert den JavaScript-Code bei jedem Push auf `main`, bei Pull Requests und jeden Montag. Die Befunde erscheinen auf GitHub unter «Security → Code scanning». Die Analyse hat Grenzen: `.svelte`-Dateien werden nicht vollständig untersucht, und ein Lauf ohne Befund belegt nicht, dass die App sicher ist. Die [Berechtigungstests](tests/auth.test.js) bleiben deshalb nötig.
-- **Nachweise:** [Workflow-Datei](.github/workflows/codeql.yml) und [Läufe auf GitHub](https://github.com/eviandrinker/turnierdino/actions/workflows/codeql.yml). Der [erste Lauf zum Commit `00b80c5`](https://github.com/eviandrinker/turnierdino/actions/runs/50085047944) war erfolgreich und ergab keine Befunde.
+- **Beschreibung & Nutzen:** Die App verwaltet Benutzerkonten und nimmt Eingaben von unbekannten Personen entgegen. CodeQL durchsucht den Quellcode nach bekannten Schwachstellenmustern. Die Login-Sperre erschwert das Durchprobieren von Passwörtern: Nach fünf Versuchen ohne Erfolg ist die Anmeldung für diese E-Mail-Adresse fünf Minuten gesperrt.
+- **Abgrenzung zum Mindestumfang:** Die automatisierten Tests prüfen, ob sich die App wie erwartet verhält. Die statische Analyse und die Härtung des Logins richten sich zusätzlich gegen Missbrauch.
+- **Umsetzung:**
+  - **CodeQL:** Der [GitHub-Actions-Workflow «CodeQL»](.github/workflows/codeql.yml) analysiert den JavaScript-Code bei jedem Push auf `main`, bei Pull Requests und jeden Montag. `.svelte`-Dateien werden nicht vollständig untersucht, und ein Lauf ohne Befund belegt nicht, dass die App sicher ist.
+  - **Login-Sperre:** Eine KI-gestützte Prüfung mit Claude Code fand eine Lücke, die CodeQL nicht gemeldet hatte ([Issue #1](https://github.com/eviandrinker/turnierdino/issues/1)). Die Versuche wurden nur im Arbeitsspeicher gezählt, auf Netlify hat aber jede Function-Instanz ihren eigenen. Jetzt zählt die [Sperre](src/lib/server/login-limiter.js) jeden Versuch vor der Passwortprüfung atomar in MongoDB. Gespeichert wird ein Hash der E-Mail-Adresse, abgelaufene Einträge löscht ein TTL-Index.
+  - **Grenze der Sperre:** Wer eine E-Mail-Adresse kennt, kann dieses Konto durch falsche Versuche vorübergehend sperren.
+  - **Weitere Vorkehrungen:** Passwörter werden mit scrypt und zufälligem Salt gehasht, von Session-Tokens wird nur der Hash gespeichert ([Kryptofunktionen](src/lib/server/auth-crypto.js)). Das Session-Cookie ist `HttpOnly`, `SameSite=Lax` und ausserhalb der Entwicklung `Secure` ([Cookie](src/lib/server/auth-http.js)). Der Server prüft bei Änderungen die [Berechtigung](src/lib/server/permissions.js), und nach dem Login sind nur [interne Weiterleitungsziele](src/lib/auth-rules.js) erlaubt.
+- **Nachweise:**
+  - [CodeQL-Läufe auf GitHub](https://github.com/eviandrinker/turnierdino/actions/workflows/codeql.yml). Der [erste Lauf zum Commit `00b80c5`](https://github.com/eviandrinker/turnierdino/actions/runs/50085047944) war erfolgreich und ergab keine Befunde.
+  - [Tests](tests/auth.test.js) für die Sperre, auch mit zwei Instanzen und 20 parallelen Versuchen (genau fünf werden geprüft), sowie für Hashes, Berechtigungen und Weiterleitungsziele.
+  - Der Screenshot zeigt die Meldung auf der Login-Seite, sobald die Sperre greift.
+
+    <img src="docs/screenshots/erweiterungen/fehlermeldung.png" width="600" alt="Login-Seite mit hellrot hinterlegter Meldung: Zu viele Fehlversuche, die Anmeldung ist für 5 Minuten gesperrt">
+
 - **Bezug zur Evaluation:** Nein.
 
 ## 5. Projektorganisation [Optional]
@@ -346,7 +356,7 @@ Im Projekt wurde KI eingesetzt. Laufendes Protokoll: [ki-einsatz.md](ki-einsatz.
   - Claude (Anthropic), Chat, Claude Opus 5.5: Ideenfindung, Recherche, Prompts, Fehlersuche, Textentwürfe
   - OpenAI Codex in VS Code, GPT-6 Astra (light): Implementierung
   - Claude Code, Claude Opus 5.5 (medium): Implementierung
-  - Claude Code, Claude Sonnet 5.5: Überarbeitung der Dokumentation, GitHub-Actions-Workflows für CI und CodeQL
+  - Claude Code, Claude Sonnet 5.5: Überarbeitung der Dokumentation, GitHub-Actions-Workflows für CI und CodeQL, Sicherheitsprüfung und Login-Sperre
   - ChatGPT (chatgpt.com), GPT-6: Logo
 - **Zweck & Umfang:** KI unterstützte die Recherche, die SOLL-Journey, das Logo und die Dokumentation. Coding-Agenten erstellten grosse Teile der Svelte-Komponenten, der Serverlogik und der automatisierten Tests. Sie überarbeiteten auch bestehenden Code und halfen bei der Fehlersuche.
 - **Eigene Leistung (Abgrenzung):** Ich wählte das Problem, erstellte die Skizzen und das PowerPoint-Mockup, legte die Abläufe fest und entschied über die Gestaltung. Ich führte die Evaluation durch, priorisierte die Rückmeldungen und verantwortete die manuellen Prüfungen und die Freigabe der Änderungen.
