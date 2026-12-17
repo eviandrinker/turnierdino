@@ -1,4 +1,5 @@
 <script>
+	import TournamentName from '#lib/components/TournamentName.svelte';
 	import { enhance } from '$app/forms';
 	import { tick, untrack } from 'svelte';
 	import { defaultSchedule, validateSchedule } from '#lib/schedule-rules.js';
@@ -37,8 +38,8 @@
 </script>
 
 <svelte:head><title>Ablauf – {data.tournament.name} – Turnierdino</title></svelte:head>
-<div class="step-heading"><span class="step">3/3</span><h1>Ablauf</h1></div>
-<p class="tournament-subtitle">{data.tournament.name}</p>
+<h1 class="tournament-title"><TournamentName name={data.tournament.name} /></h1>
+<h2 class="tournament-step">3/3 · Ablauf</h2>
 <form method="POST" action="?/save" use:enhance={submit} novalidate aria-busy={saving}
 	oninput={() => { errors = {}; message = ''; }}>
 	<fieldset disabled={saving}>

@@ -1,12 +1,13 @@
 <script>
+	import TournamentName from '#lib/components/TournamentName.svelte';
 	import { enhance } from '$app/forms';
 	let { data, form } = $props();
 	let saving = $state(false);
 </script>
 
 <svelte:head><title>Teams – {data.tournament.name} – Turnierdino</title></svelte:head>
-<div class="step-heading"><span class="step">2/3</span><h1>Teams</h1></div>
-<p class="tournament-subtitle">{data.tournament.name}</p>
+<h1 class="tournament-title"><TournamentName name={data.tournament.name} /></h1>
+<h2 class="tournament-step">2/3 · Teams</h2>
 <form method="POST" use:enhance={() => {
 	saving = true;
 	return async ({ update }) => { try { await update(); } finally { saving = false; } };

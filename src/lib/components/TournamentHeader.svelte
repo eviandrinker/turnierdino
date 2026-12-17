@@ -1,4 +1,5 @@
 <script>
+	import TournamentName from '#lib/components/TournamentName.svelte';
 	import Award from '#lib/components/Award.svelte';
 	import TournamentQr from '#lib/components/TournamentQr.svelte';
 	let { tournament, status, winnerName = null, canEdit = false, hasMatches = false } = $props();
@@ -8,7 +9,7 @@
 
 <header class="tournament-header">
 	<div class="heading">
-		<h1>{tournament.name}</h1>
+		<h1><TournamentName name={tournament.name} /></h1>
 		{#if hasMatches}
 			<div class="presentation-tools">
 				<a class="present" href={`/turnier/${tournament.id}/spielplan.pdf`} download>
@@ -69,7 +70,7 @@
 	}
 	.present { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px; border: 1px solid; font-size: .9rem; font-weight: 650; text-decoration: none; }
 	.present:hover { background: var(--color-button-hover); color: var(--color-button-text); }
-	h1 { font-size: 36px; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+	h1 { font-size: 40px; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
 	.tournament-meta { display: flex; align-items: center; gap: 12px; font-size: 0.875rem; }
 	.tournament-meta p { margin: 0; }
 	.status { flex-shrink: 0; padding: 4px 8px; background: var(--color-surface); font-weight: 700; }
@@ -80,7 +81,7 @@
 	.winner strong { display: block; font-size: 28px; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; }
 	.tournament-header > a { display: inline-block; margin-top: 8px; font-size: 0.875rem; }
 	@media (max-width: 767px) {
-		h1 { font-size: 28px; }
+		h1 { font-size: 32px; }
 		.tournament-meta { flex-wrap: wrap; gap: 6px 10px; }
 		.winner strong { font-size: 24px; }
 	}

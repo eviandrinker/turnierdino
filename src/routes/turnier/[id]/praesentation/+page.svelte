@@ -1,4 +1,5 @@
 <script>
+	import TournamentName from '#lib/components/TournamentName.svelte';
 	import Award from '#lib/components/Award.svelte';
 	import TournamentQr from '#lib/components/TournamentQr.svelte';
 	import { onMount } from 'svelte';
@@ -66,7 +67,7 @@
 <div class="screen">
 	<header>
 		<img src="/logo.png" alt="Turnierdino" />
-		<h1>{data.name}</h1>
+		<h1><TournamentName name={data.name} /></h1>
 		<span role="status">{offline ? 'Aktualisierung unterbrochen' : data.winner ? 'Abgeschlossen' : '● LIVE'}</span>
 		<nav aria-label="Präsentation">
 			<TournamentQr id={data.id} />
@@ -129,7 +130,7 @@
 	header, h2, p, aside { display: flex; align-items: center; gap: 1em; justify-content: space-between; }
 	header { border-bottom: 1px solid #ccc; padding-bottom: 2vh; flex-wrap: wrap; }
 	img { height: 2.3em; }
-	h1 { margin: 0; flex: 1; max-width: none; font-size: 1.65em; }
+	h1 { margin: 0; flex: 1; max-width: none; font-size: 1.85em; }
 	span, button, a, small, .next { font-size: .75em; font-weight: 650; }
 	nav { display: flex; flex-wrap: wrap; gap: 8px; }
 	button, a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; gap: .4em; text-decoration: none; }

@@ -1,4 +1,5 @@
 <script>
+	import TournamentName from '#lib/components/TournamentName.svelte';
 	import { enhance } from '$app/forms';
 	import { tick, untrack } from 'svelte';
 	import { validateTeam } from '#lib/team-rules.js';
@@ -37,8 +38,8 @@
 </script>
 
 <svelte:head><title>Teams manuell hinzufügen – {data.tournament.name} – Turnierdino</title></svelte:head>
-<div class="step-heading"><span class="step">2/3</span><h1>Teams manuell hinzufügen</h1></div>
-<p class="tournament-subtitle">{data.tournament.name}</p>
+<h1 class="tournament-title"><TournamentName name={data.tournament.name} /></h1>
+<h2 class="tournament-step">2/3 · Teams manuell hinzufügen</h2>
 <p aria-live="polite">{data.teams.length} von {data.tournament.teamCount} Teams erfasst</p>
 
 {#if complete}

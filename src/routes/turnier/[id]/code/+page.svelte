@@ -1,11 +1,12 @@
 <script>
+	import TournamentName from '#lib/components/TournamentName.svelte';
 	import TournamentQr from '#lib/components/TournamentQr.svelte';
 	let { data } = $props();
 </script>
 
 <svelte:head><title>Code zum Teilen – {data.tournament.name} – Turnierdino</title></svelte:head>
-<h1>Code zum Teilen</h1>
-<p class="tournament-subtitle">{data.tournament.name}</p>
+<h1 class="tournament-title"><TournamentName name={data.tournament.name} /></h1>
+<h2 class="tournament-step">Code zum Teilen</h2>
 <div class="join-code" role="img" aria-label={`Beitrittscode: ${data.tournament.joinCode.split('').join(' ')}`}>
 	{#each data.tournament.joinCode as digit, index (index)}<span aria-hidden="true">{digit}</span>{/each}
 </div>

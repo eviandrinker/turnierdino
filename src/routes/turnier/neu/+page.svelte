@@ -79,9 +79,9 @@
 	<fieldset disabled={saving}>
 		<legend class="visually-hidden">Turnierangaben</legend>
 		<div class="field-row">
-			<label for="name">Name</label>
+			<label for="name">Turniername</label>
 			<div>
-				<input id="name" name="name" type="text" bind:value={values.name} required minlength="3" maxlength="60"
+				<input id="name" name="name" placeholder="z. B. Vereinscup 2026" type="text" bind:value={values.name} required minlength="3" maxlength="60"
 					aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} />
 				{@render fieldError('name')}
 			</div>

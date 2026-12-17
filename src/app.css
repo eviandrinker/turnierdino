@@ -70,7 +70,8 @@ h1 {
 	cursor: not-allowed;
 }
 .button-row { display: flex; flex-wrap: wrap; gap: 16px; }
-.tournament-subtitle { font-size: 1.25rem; margin-bottom: 32px; overflow-wrap: anywhere; }
+.tournament-title { margin: 0 0 12px; font-size: clamp(2.25rem, 5.6vw, 4rem); }
+.tournament-step { margin: 0 0 36px; font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 600; }
 .text-input { width: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid var(--color-text); border-radius: 0; background: var(--color-background); color: var(--color-text); }
 .text-input[aria-invalid='true'] { border-width: 2px; }
 .field-error { margin: 8px 0 0; font-size: 0.875rem; font-weight: 600; }
