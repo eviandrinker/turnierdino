@@ -85,6 +85,18 @@ Die [Auswertung](docs/evaluation/auswertung.md) enthält die fünf Originalaufga
 ## 4. Erweiterungen [Optional]
 
 ### 4.1 Software-Erweiterungen
+
+#### 4.1.1 Live-Präsentationsmodus für Beamer
+
+- **Beschreibung & Nutzen:** Die Turnierleitung kann die Spiele und Resultate in der Halle auf einer Leinwand zeigen und gleichzeitig auf dem eigenen Gerät Ergebnisse eintragen. Das Publikum sieht den aktuellen Spieltag, die nächsten Begegnungen und je nach Modus die Live-Tabelle oder den Stand der K.-o.-Runden.
+- **Abgrenzung zum Mindestumfang:** Die Turnierseite dient der Verwaltung und der individuellen Abfrage. Die zusätzliche öffentliche Ansicht ist für grössere Distanzen ausgelegt. Sie zeigt grosse Resultate, blendet Navigation und Eingabefelder aus und wechselt bei längeren Listen selbstständig die Seite.
+- **Umsetzung:** Sobald ein Spielplan vorliegt, öffnet «Präsentationsmodus» im Turnierkopf einen neuen Tab. Das Info-Symbol daneben erklärt den Zweck. Im sichtbaren Tab werden die Daten alle fünf Sekunden neu geladen. Gruppen und mehrseitige Listen wechseln alle zehn Sekunden. Am Turnierende wird das Siegerteam hervorgehoben. «Vollbild» nutzt die gesamte Bildschirmfläche, «Beenden» führt zur Turnierseite zurück.
+- **Nachweise:**
+  - [Turnierkopf mit Info-Pop-up](src/lib/components/TournamentHeader.svelte) und [Beameransicht mit Vollbildsteuerung und Aktualisierung](src/routes/turnier/%5Bid%5D/praesentation/+page.svelte)
+  - [Serverseitiges Laden](src/routes/turnier/%5Bid%5D/praesentation/+page.server.js) und [Aufbereitung der Spiel- und Tabellenseiten](src/lib/presentation.js)
+  - Die [automatisierten Tests](tests/presentation.test.js) prüfen unter anderem die Aufteilung langer Listen, die Darstellung eines 0:0 und die Finalvorschau. Den automatischen Wechsel kann man mit einem Gruppenturnier beobachten, indem man die Präsentation mindestens zehn Sekunden geöffnet lässt.
+- **Bezug zur Evaluation:** Der Präsentationsmodus entstand nach der Evaluation vom 16.12.2026. Er erweitert Aufgabe 4 («Die ersten Ergebnisse») um die gemeinsame Anzeige für das Publikum. Die Testpersonen haben diese Ansicht damals noch nicht bewertet.
+
 _TODO: z. B. Benutzerkonten mit Besitzerrechten, Meine Turniere, Turnier beitreten per Code, Turniersuche, automatisches Speichern, automatisierte Tests_
 
 ### 4.2 Weitere Erweiterungen
