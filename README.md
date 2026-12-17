@@ -1,79 +1,135 @@
-# sv
+# Projektdokumentation - Turnierdino
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+## Projektübersicht & Zugänge
 
-## Creating a project
+| Angabe | Inhalt |
+|---|---|
+| Projekttitel | Turnierdino – Turnier-Manager für Plauschturniere |
+| Verfasser/in | Alexander Margraf, _TODO: Klasse_ |
+| GitHub-Repository | https://github.com/eviandrinker/turnierdino |
+| Aktuelle App | https://turnierdino.netlify.app |
+| Getestete Version | [Turnierdino auf Netlify](https://turnierdino.netlify.app) · Versionsstand noch zu bestätigen |
+| Testzugänge | _TODO: Testkonto, Zugangsdaten über Moodle_ |
+| Figma / Referenz-Mockup | [docs/mockup/Prototyp.pptx](docs/mockup/Prototyp.pptx) |
+| Weitere Artefakte [Optional] | [KI-Einsatz-Protokoll](docs/ki-einsatz.md) |
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Inhaltsverzeichnis
 
-```sh
-# create a new project
-npx sv create my-app
-```
+[Projektübersicht & Zugänge](#projektübersicht--zugänge)
 
-To recreate this project with the same configuration:
+1. [Ausgangslage](#1-ausgangslage)
+2. [Lösungsidee](#2-lösungsidee)
+3. [Vorgehen & Artefakte](#3-vorgehen--artefakte)
+    1. [Understand & Define](#31-understand--define)
+    2. [Sketch](#32-sketch)
+    3. [Decide](#33-decide)
+    4. [Prototype](#34-prototype)
+    5. [Validate](#35-validate)
+4. [Erweiterungen [Optional]](#4-erweiterungen-optional)
+5. [Projektorganisation [Optional]](#5-projektorganisation-optional)
+6. [KI-Deklaration](#6-ki-deklaration)
+7. [Anhang [Optional]](#7-anhang-optional)
 
-```sh
-# recreate this project
-npx sv@1.7.0 create --template minimal --no-types --add playwright="demo:no" --install npm turnierdino
-```
+## 1. Ausgangslage
+- **Problem:** Plauschturniere (Grümpel-, Unihockey-, Jassturniere) werden von Freiwilligen mit Excel oder Papier organisiert. Spielpläne sind aufwendig, Resultate kommen per Zettel, Teams wissen nicht, wann sie spielen.
+- **Ziele:** Turnier in wenigen Minuten aufsetzen, Spielplan automatisch, Resultate schnell eintragen, Tabelle sofort aktuell und für alle sichtbar.
+- **Primäre Zielgruppe:** Ehrenamtliche Organisator:innen von Plauschturnieren
+- **Weitere Stakeholder [Optional]:** Teams, Zuschauer:innen, Helfer:innen
 
-## Adding features
+## 2. Lösungsidee
+- **Kernfunktionalität:** Turnier in drei Schritten erstellen (Allgemein, Teams, Ablauf) → Spielplan automatisch (Liga, Gruppen + K.-o., Nur K.-o.) → Resultate pro Spieltag eintragen → Live-Tabelle und Turniersieger
+- **Annahmen [Optional]:** _TODO_
+- **Abgrenzung [Optional]:** Keine Bezahlung, keine Schiedsrichterplanung, K.-o. nur mit 4, 8 oder 16 Teams
 
-Add features to your project with `sv add`:
+## 3. Vorgehen & Artefakte
 
-```sh
-npx sv add
-```
+### 3.1 Understand & Define
+- **Zielgruppenverständnis:** _TODO: Problemräume, Analyse-Tabelle und HMW aus der Abgabe Woche 8_
+- **Wesentliche Erkenntnisse:** _TODO_
 
-For example, to add Tailwind CSS:
+### 3.2 Sketch
+- **Variantenüberblick:** _TODO_
+- **Skizzen:** _TODO_
 
-```sh
-npx sv add tailwindcss
-```
+### 3.3 Decide
+- **Gewählte Variante & Begründung:** _TODO_
+- **End-to-End-Ablauf:** _TODO_
+- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). _TODO: Screenshots_
 
-## Developing
+### 3.4 Prototype
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+#### 3.4.1. Entwurf (Design)
+- **Informationsarchitektur:** _TODO_
+- **User Interface Design:** _TODO: Screenshots_
+- **Designentscheidungen:** _TODO_
 
-```sh
-npm run dev
+#### 3.4.2. Umsetzung (Technik)
+- **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe), Svelte 5, JavaScript, MongoDB (`mongodb`), `@sveltejs/adapter-netlify`
+- **Tooling:** VS Code, Git/GitHub, MongoDB Atlas und Compass, Netlify, `node:test`
+- **Vorgehen bei der Implementierung:** _TODO_ (KI siehe Kap. 6)
+- **Struktur & Komponenten:** _TODO_
+- **Daten & Schnittstellen:** _TODO_
+- **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge).
+- **Besondere Entscheidungen:** _TODO_
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+### 3.5 Validate – Usability-Evaluation
 
-## Building
+In der Prototyping-Übung an der ZHAW testeten vier Mitstudierende die [veröffentlichte App](https://turnierdino.netlify.app). Die moderierten Tests vor Ort dauerten je rund zehn Minuten. Ziel war herauszufinden, ob die Testpersonen einen Account erstellen, ein Turnier finden, einen Spielplan erstellen, Ergebnisse veröffentlichen und ein Team per Code anmelden können.
 
-To create a production version of your app:
+Alle vier Personen lösten die Aufgaben 2 bis 5. Für die Registrierung (Aufgabe 1) ist keine separate Erfolgsquote dokumentiert. Ob eine Person bei der Turniervorbereitung oder Ergebniserfassung Hilfe benötigte, ist noch offen. Die Bearbeitungszeit pro Aufgabe wurde nicht gemessen. Da Mitstudierende teilnahmen, lassen sich die Ergebnisse nur bedingt auf ehrenamtliche Organisatorinnen und Organisatoren übertragen.
 
-```sh
-npm run build
-```
+**Wichtigste Beobachtung** war ein Missverständnis bei der Teamerfassung. Eine Person erwartete bei «nein» automatisch erzeugte Teams. Deshalb sollten die beiden Optionen direkt benennen, wer die Teams erfasst. Weitere Empfehlungen sind kurze Erklärungen der Spielmodi, ein früh sichtbarer Passworthinweis, ein deutlicherer Einstieg zur Registrierung und eigene Teilnahmen unter «Alle».
 
-You can preview the production build with `npm run preview`.
+Die [Auswertung](docs/evaluation/auswertung.md) enthält die fünf Originalaufgaben, Beobachtungen und priorisierten Empfehlungen. Das [Aufgabenblatt](docs/evaluation/aufgaben.md) enthält dieselben fünf Aufgaben ohne Auswertung.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## 4. Erweiterungen [Optional]
 
-## Deployment (Netlify)
+### 4.1 Software-Erweiterungen
+_TODO: z. B. Benutzerkonten mit Besitzerrechten, Meine Turniere, Turnier beitreten per Code, Turniersuche, automatisches Speichern, automatisierte Tests_
 
-Das Projekt verwendet `@sveltejs/adapter-netlify`. Die Build-Einstellungen stehen in `netlify.toml`
-(Build-Befehl `npm run build`, Publish-Ordner `build`, Node 22). Die App läuft als Node-basierte
-Netlify Function.
+### 4.2 Weitere Erweiterungen
 
-In Netlify unter **Site configuration → Environment variables** setzen:
+#### 4.2.1 Projekt-Skill «aenderung-umsetzen» für den Coding-Agenten
+- **Beschreibung & Nutzen:** Ein Skill legt für Claude Code einen festen Ablauf für jede Code-Änderung fest: vorbereiten, in kleinen Schritten umsetzen, Haltepunkt, Tests und Build, Bericht in festem Format. Der Bericht nennt immer, was **nicht** getestet wurde, damit ich gezielt selbst prüfen kann.
+- **Abgrenzung zum Mindestumfang:** Eine einfache `AGENTS.md` gehört zum empfohlenen Vorgehen. Der Skill baut den Agenten-Workflow darüber hinaus gezielt aus.
+- **Umsetzung:** Datei `.claude/skills/aenderung-umsetzen/SKILL.md`, abgeleitet aus Problemen im Projekt (abgebrochene Aufträge, ungefragte Änderungen, fehlende Tests mit echter DB). Angewendet beim Aufteilen der Turnier-Seite in Komponenten.
+- **Nachweise:**
+  - ![Skill wird geladen](docs/screenshots/skill-geladen.png) – Claude Code lädt den Skill und beginnt mit dem Schritt «Vorbereiten».
+  - ![Bericht nach Skill-Format](docs/screenshots/skill-bericht.png) – Bericht beim Haltepunkt mit «Umgesetzt», «Geprüft» und «Nicht getestet – bitte selbst prüfen».
+  - Datei: [.claude/skills/aenderung-umsetzen/SKILL.md](.claude/skills/aenderung-umsetzen/SKILL.md)
+- **Bezug zur Evaluation:** Nein.
 
-| Variable  | Beschreibung                                                                  |
-| --------- | ----------------------------------------------------------------------------- |
-| `DB_URI`  | MongoDB-Verbindungs-URI, z. B. `mongodb+srv://BENUTZER:PASSWORT@CLUSTER.mongodb.net/` |
-| `DB_NAME` | Name der Datenbank                                                            |
+## 5. Projektorganisation [Optional]
+- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). `src/routes` (Seiten, API), `src/lib` (Logik, Komponenten), `src/lib/server` (DB, Auth), `tests`, `docs`
+- **Issue-Management:** _TODO_
+- **Commit-Praxis:** Ein Commit pro Funktion, Conventional Commits (`feat:`, `docs:`, `chore:`, `refactor:`)
 
-Hinweise:
+## 6. KI-Deklaration
+Im Projekt wurde KI eingesetzt. Laufendes Protokoll: [docs/ki-einsatz.md](docs/ki-einsatz.md)
 
-- Die Variablen werden beim Start der Function gelesen (nicht beim Build eingebaut). Nach einer
-  Änderung genügt ein erneutes Deploy, der Code muss nicht angepasst werden.
-- Fehlt eine der Variablen, startet die App mit einer Fehlermeldung.
-- Für Anmeldungen und Spielpläne werden MongoDB-Transaktionen genutzt; die Datenbank muss daher
-  ein Replica Set sein (bei MongoDB Atlas automatisch der Fall).
-- In MongoDB Atlas unter **Network Access** den Zugriff für Netlify erlauben (Netlify hat keine
-  festen IP-Adressen, daher in der Regel `0.0.0.0/0` mit starkem Passwort).
+### 6.1 KI-Tools
+- **Eingesetzte Tools**:
+  - Claude (Anthropic), Chat, Claude Opus 5.5: Ideenfindung, Recherche, Prompts, Fehlersuche, Textentwürfe
+  - OpenAI Codex in VS Code, GPT-6 Astra (light): Implementierung
+  - Claude Code, Claude Opus 5.5 (medium): Implementierung
+  - ChatGPT (chatgpt.com), GPT-6: Logo
+- **Zweck & Umfang**: _TODO_
+- **Eigene Leistung (Abgrenzung):** _TODO_
+
+### 6.2 Vorgehen mit KI
+- **Arbeitsablauf & Aufgabenverteilung:** _TODO_
+- **Prompt-Vorgehen & Kontext:** _TODO_
+- **Konfiguration & Werkzeuge:** [AGENTS.md](AGENTS.md), Skill [aenderung-umsetzen](.claude/skills/aenderung-umsetzen/SKILL.md)
+- **Prüfung & Überarbeitung:** _TODO_
+
+### 6.3 Reflexion
+_TODO_
+
+## 7. Anhang [Optional]
+- **Quellen:**
+  - SvelteKit / Svelte – MIT
+  - MongoDB Node.js Driver – Apache-2.0
+  - `@sveltejs/adapter-netlify` – MIT
+  - Logo: KI-generiert mit ChatGPT (GPT-6) – Nutzungsbedingungen: https://openai.com/policies/terms-of-use
+- **Testskript & Materialien:** [Fünf Testaufgaben](docs/evaluation/aufgaben.md)
+- **Rohdaten/Auswertung:** [Anonymisierte Beobachtungen und Auswertung](docs/evaluation/auswertung.md)

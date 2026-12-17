@@ -1,0 +1,87 @@
+# Usability-Evaluation – Auswertung
+
+- **Getestete Version:** https://turnierdino.netlify.app, Tag `v1.0-evaluation` _(TODO: prüfen, ob der Tag gesetzt ist)_
+- **Datum:** _TODO_
+- **Ort / Form:** Übung Prototyping (ZHAW), vor Ort, moderiert, gegenseitiges Testen unter Mitstudierenden, ca. 10 Minuten pro Test
+- **Testpersonen:** 4 Mitstudierende (anonymisiert als P01–P04)
+
+## Testaufgaben
+
+Die Aufgaben lagen den Testpersonen schriftlich vor.
+
+**Aufgabe 1 – Account erstellen**
+
+Sie möchten TurnierDino zum ersten Mal verwenden. Erstellen Sie dafür einen eigenen Account mit einer beliebigen E-Mail-Adresse und einem selbst gewählten Passwort.
+
+**Aufgabe 2 – Rückblick**
+
+Letzten Monat fand das Turnier «World Cup Mini» statt. Ein Kollege hat die Siegerehrung verpasst und möchte von Ihnen wissen, welches Team gewonnen hat.
+
+**Aufgabe 3 – Das nächste Vereinsturnier**
+
+Ihr Club veranstaltet am Samstag den «Vereinscup». Die Teams Rot, Blau, Gelb und Grün nehmen teil. Jedes Team soll einmal gegen jedes andere spielen. Beginn ist um 13:30 Uhr, gespielt wird auf zwei Feldern und ein Spiel dauert zwölf Minuten.
+
+Sie übernehmen die Vorbereitung. Die Teams benötigen eine Übersicht, wer wann und wo spielt.
+
+**Aufgabe 4 – Die ersten Ergebnisse**
+
+Die ersten beiden Begegnungen Ihres Turniers sind beendet. In der ersten angezeigten Begegnung hat das zuerst genannte Team 3:1 gewonnen. Die zweite Begegnung endete 0:0. Die Ergebnisse sollen für alle sichtbar sein. Ein Kollege möchte wissen, welches Team aktuell führt. Anschliessend soll das Turnier mit den nächsten Begegnungen weitergehen.
+
+**Aufgabe 5 – Bei einem anderen Verein mitmachen**
+
+Ein befreundeter Verein schickt Ihnen folgende Nachricht: «Wir veranstalten ein Plauschturnier. Seid ihr dabei? Euer Code lautet: **887330**.»
+
+Ihr Team «Die Dinos» möchte teilnehmen. Sie übernehmen die Anmeldung.
+
+## Beobachtungen pro Testperson
+
+Für die Aufgaben 2 bis 5 sind die Abschlusszahlen dokumentiert. Für die Registrierung liegen einzelne Beobachtungen vor.
+
+| Testperson | Beobachtungen und Aussagen |
+|---|---|
+| P01 | Wählte beim Registrieren zuerst ein Passwort mit 4 Zeichen (verlangt sind 8). Nutzte für Aufgabe 2 das Suchformular. Erwartete in Aufgabe 3, dass bei «nein» (Teams manuell hinzufügen?) die Teams automatisch erzeugt werden; «manuell» war ihm nicht verständlich. Fand die Begriffe Liga / K.-o. schwierig. Vermisste die Turniere, an denen er teilnimmt, unter «Alle» in «Meine Turniere». Empfand das Design als fast zu minimalistisch. Fand die Aufgabenstellung teilweise unklar. |
+| P02 | Versuchte sich zu Beginn einzuloggen statt zu registrieren. Danach: «sehr intuitiv, könnte ein 5-Jähriger bedienen». |
+| P03 | Alles funktionierte. Idee: Animation bei der Anzeige des Turniersiegers. |
+| P04 | «Wunderschöne UI». Der Pfeil in der Tabelle wirkt zu generisch («zu AI-mässig»). Das Schliessen-Kreuz im Modal ist nicht zentriert. |
+
+## Kennzahlen
+
+| Aufgabe | Gelöst | Auffälligkeiten |
+|---|---|---|
+| 1 Account erstellen | nicht separat erfasst | P01 wählte zuerst ein zu kurzes Passwort. P02 versuchte zunächst, sich einzuloggen. |
+| 2 Rückblick | 4 / 4 | P01 nutzte das Suchformular. |
+| 3 Das nächste Vereinsturnier | 4 / 4 | P01 erwartete bei «nein» automatisch erzeugte Teams (I1). |
+| 4 Die ersten Ergebnisse | 4 / 4 | Das Protokoll verweist auf das Missverständnis bei der Teamerfassung (I1). |
+| 5 Bei einem anderen Verein mitmachen | 4 / 4 | keine |
+
+Zeitbedarf pro Aufgabe wurde nicht gemessen.
+_TODO: prüfen, ob P01 bei Aufgabe 3 oder 4 Hilfe brauchte; falls ja, «mit Hilfe» vermerken._
+
+## Issue-Liste
+
+Schweregrad nach Nielsen: 0 = kein Problem, 1 = kosmetisch, 2 = klein, 3 = gross, 4 = Katastrophe
+
+| ID | Arbeitsschritt | Issue | Quelle | Schweregrad | Entscheid |
+|---|---|---|---|---|---|
+| I1 | Turnier erstellen 2/3 | Frage «Teams manuell hinzufügen? ja/nein» wird missverstanden: «nein» wird als «Teams automatisch erzeugen» gelesen | P01 | 3 | Ändern, hohe Priorität |
+| I2 | Turnier erstellen 1/3 | Begriffe «Liga» und «K.-o.» schwer verständlich | P01 | 2 | Ändern, mittlere Priorität |
+| I3 | Registrieren | Passwortregel (mind. 8 Zeichen) erst nach dem Fehler sichtbar | P01 | 2 | Ändern, mittlere Priorität |
+| I4 | Einstieg / Login | Erstnutzer versucht sich einzuloggen statt zu registrieren | P02 | 2 | Ändern, mittlere Priorität |
+| I5 | Meine Turniere | Turniere mit eigener Teilnahme fehlen unter «Alle» | P01 | 2 | Ändern, mittlere Priorität |
+| I6 | Modal «Offene Turniere» | Schliessen-Kreuz nicht zentriert | P04 | 1 | Ändern, tiefe Priorität |
+| I7 | Live-Tabelle | Pfeil-Symbol wirkt generisch | P04 | 1 | Ändern, tiefe Priorität |
+| I8 | Gesamteindruck | Design fast zu minimalistisch (P01) – widerspricht P04 («wunderschön») | P01 / P04 | 1 | Vorerst nicht ändern |
+| I9 | Turnier abgeschlossen | Idee: Animation beim Turniersieger | P03 | – (Idee) | Optional |
+
+## Handlungsempfehlungen (hohe und mittlere Priorität)
+
+- **I1:** Ja/Nein-Frage ersetzen durch zwei klar beschriftete Auswahlkarten, z. B. «Ich trage die Teams selbst ein» und «Teams melden sich selbst mit einem Code an», je mit einem Satz Erklärung
+- **I2:** Unter jedem Modus ein Satz Erklärung in Alltagssprache, z. B. «Liga – jedes Team spielt einmal gegen jedes andere»
+- **I3:** Passwortregel als Hinweis unter dem Feld anzeigen, bevor ein Fehler entsteht
+- **I4:** Auf der Login-Seite «Noch kein Konto? Registrieren» deutlicher hervorheben (z. B. als zweiter Button)
+- **I5:** Teilnahmen im Tab «Alle» von «Meine Turniere» mit anzeigen (mit Kennzeichnung «Teilnahme»)
+
+## Methodische Erkenntnis
+
+- Die Testpersonen waren Mitstudierende und nicht die eigentliche Zielgruppe (ehrenamtliche Organisator:innen). Ergebnisse zur Verständlichkeit der Begriffe sind deshalb nur bedingt übertragbar.
+- Eine Testperson fand die Aufgabenstellung teilweise unklar. Für einen nächsten Test die Aufgaben vorher mit einer Person probelesen.
