@@ -131,6 +131,53 @@ Die PDF-Fassung mit 23 Folien dokumentiert die einzelnen Ansichten. Die Folien 2
 - **Offene Turniere und Teilnahmen:** Neben dem Zahlencode der Folien 18 und 20 gibt es eine durchsuchbare [Liste offener Turniere](src/routes/beitreten/+page.svelte). Unter [«Teilnahmen»](src/routes/meine-turniere/+page.svelte) sehen Teams ihre Anmeldung und können sich vor der Spielplanerstellung abmelden. Der Server prüft Anmeldestatus, freie Plätze und doppelte Anmeldungen in einer Transaktion ([Anmelderegeln](src/lib/registration-rules.js), [Tests](tests/registration.test.js)).
 - **Tabelle und Siegeranzeige:** «Tabelle vergrössern» öffnet die Rangliste auf der [Turnierseite](src/routes/turnier/%5Bid%5D/+page.svelte) in einem Dialog. Die Lupe ersetzt seit der Evaluation den Pfeil (I7). Bei abgeschlossenen Turnieren steht das Siegerteam im [Turnierkopf](src/lib/components/TournamentHeader.svelte). In der Liga zählt der erste Tabellenplatz, bei Turnieren mit K.-o.-Phase der Sieg im Final.
 
+##### Screenshots der fertigen Anwendung
+
+Die Bilder folgen den Workflows, von der Startseite über die Erstellung bis zum Spielbetrieb und zum Beitritt. Sie zeigen Testdaten.
+
+###### Einstieg und Konto
+
+| Startseite | Login |
+|---|---|
+| ![Startseite mit der Schaltfläche Turnier erstellen](docs/screenshots/seite/start.png) | ![Login mit E-Mail, Passwort und Schaltfläche Registrieren](docs/screenshots/seite/login.png) |
+| Der wichtigste Einstieg «Turnier erstellen» steht in der Mitte. Suche, Beitritt und «Meine Turniere» liegen in der Kopfzeile. | Wer noch kein Konto hat, findet die Registrierung als eigene Schaltfläche (I4). |
+
+###### Turnier erstellen in drei Schritten
+
+| 1/3 Allgemein | 2/3 Wer trägt die Teams ein? |
+|---|---|
+| ![Schritt 1 mit Turniername, drei Moduskarten und Teamzahl](docs/screenshots/seite/erstellen-1.png) | ![Schritt 2 mit zwei Auswahlkarten zur Teamerfassung](docs/screenshots/seite/erstellen-2.png) |
+| Jede Moduskarte erklärt das Format in einem Satz. Die Vorschau nennt die Anzahl Spiele. | Die Turnierleitung erfasst die Teams selbst oder lässt sie sich anmelden (I1). |
+
+| 2/3 Teams erfassen | 3/3 Ablauf |
+|---|---|
+| ![Drei von vier Teams erfasst, mit Schaltflächen zum Hinzufügen und Entfernen](docs/screenshots/seite/erstellen-3.png) | ![Schritt 3 mit Startzeit, Spielfeldern und Spieldauer](docs/screenshots/seite/erstellen-4.png) |
+| Der Zähler zeigt den Stand. «weiter» bleibt grau, solange Teams fehlen. | Startzeit, Felder und Spieldauer lassen sich anpassen oder mit Standardwerten überspringen. |
+
+###### Spielbetrieb
+
+| Spielplan vor dem ersten Resultat | Nach dem zweiten Spieltag |
+|---|---|
+| ![Turnierseite mit Spieltag 1, leeren Resultatfeldern und Tabelle](docs/screenshots/seite/turnier.png) | ![Gespeicherte Resultate, Schaltfläche Nächster Spieltag und aktualisierte Tabelle](docs/screenshots/seite/turnier-2.png) |
+| Die Spiele des Spieltags stehen mit Zeit und Feld neben der Live-Tabelle. | «Gespeichert» bestätigt jedes Resultat. Sind alle Spiele eingetragen, erscheint «Nächster Spieltag». |
+
+Auf dem Handy steht die Tabelle vor den Spielen:
+
+<img src="docs/screenshots/seite/turnier-mobile.png" width="300" alt="Mobile Turnierseite mit Spieltag-Tabs, Live-Tabelle und Spielen">
+
+###### Beitreten, Suchen und eigene Turniere
+
+| Turnier beitreten | Turnier suchen |
+|---|---|
+| ![Sechs Eingabefelder für den Zahlencode](docs/screenshots/seite/beitreten.png) | ![Suchergebnisse für TEST, unterteilt in offene und laufende Turniere](docs/screenshots/seite/suchen.png) |
+| Der sechsstellige Code wird Ziffer für Ziffer eingegeben. Darunter führt ein Link zu den offenen Turnieren. | Die Suche funktioniert ohne Konto und trennt offene von laufenden Turnieren. |
+
+**Meine Turniere**
+
+<img src="docs/screenshots/seite/meine-turnier.png" width="600" alt="Übersicht der eigenen Turniere mit Statusfiltern">
+
+Die Übersicht filtert nach Status und Teilnahmen und führt zur Erstellung eines neuen Turniers.
+
 ##### Zwei Ansichten der fertigen Anwendung
 
 | Vorbereitung am Schreibtisch | Anzeige in der Turnhalle |
