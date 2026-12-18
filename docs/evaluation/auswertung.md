@@ -1,7 +1,7 @@
 # Usability-Evaluation – Auswertung
 
 - **Getestete Version:** https://turnierdino.netlify.app, [Commit `7ac333d`](https://github.com/eviandrinker/turnierdino/commit/7ac333d11d32100a457b59e2ddb07c176b7d2a6d)
-- **Datum:** 16.12.2026
+- **Datum des Klassentests mit P01–P04:** 16.12.2026
 - **Klasse:** WIN.25HS.VZBISa
 - **Ort / Form:** Übung Prototyping (ZHAW), vor Ort, moderiert, gegenseitiges Testen unter Mitstudierenden, ca. 10 Minuten pro Test
 - **Testpersonen:** 4 Mitstudierende (anonymisiert als P01–P04)
@@ -117,7 +117,7 @@ P03 wünschte sich eine Animation für das Siegerteam. Die [Siegerehrung](../../
 
 ## Privater Nachtest mit P05
 
-Nach der Überarbeitung bearbeitete eine Person aus meinem privaten Umfeld (P05) dieselben fünf Aufgaben. Die Kennzahlen oben beziehen sich weiterhin auf den ursprünglichen Klassentest.
+Am 18.12.2026 bearbeitete eine Person aus meinem privaten Umfeld (P05) dieselben fünf Aufgaben. Die Kennzahlen oben beziehen sich weiterhin auf den ursprünglichen Klassentest.
 
 | Aufgabe | Beobachtung |
 |---|---|
@@ -129,6 +129,6 @@ Nach der Überarbeitung bearbeitete eine Person aus meinem privaten Umfeld (P05)
 
 **Vergleich mit dem Klassentest.** Wie P02 begann P05 beim Login. Wie P01 versuchte sie zuerst ein zu kurzes Passwort. Trotz überarbeiteter Oberfläche kamen beide Einstiegshürden erneut vor. P05 konnte sie selbst überwinden. Die Moduswahl gelang ihr direkt, und auch die Teamerfassung gelang ohne Hilfe. Ihre genaue Erwartung bei der Auswahl der Teamerfassung wurde nicht protokolliert.
 
-**Tabelle.** P05 öffnete die vergrösserte Tabelle über das Plus-Symbol. Sie erwartete, dass der erste Platz wie im Präsentationsmodus farblich hervorgehoben wird. Als mögliche Verbesserung bietet sich eine einheitliche Hervorhebung der führenden Mannschaft an.
+**Tabelle.** P05 öffnete die vergrösserte Tabelle über das Plus-Symbol. Sie erwartete, dass der erste Platz wie im Präsentationsmodus farblich hervorgehoben wird. Seit der Umsetzung nach dem Nachtest erscheint Platz 1 in der normalen und der vergrösserten Live-Tabelle als schwarze Zeile mit weisser Fettschrift. [Issue #4](https://github.com/eviandrinker/turnierdino/issues/4) · [Commit `3dafe0e`](https://github.com/eviandrinker/turnierdino/commit/3dafe0e)
 
 **PDF-Spielplan.** P05 lud den Spielplan herunter und beschrieb ihn als «clean». Beim Liga-Turnier mit vier Teams fragte sie, weshalb die Spalte «Gruppe» erscheint, obwohl dort nur «–» steht. Daraus ergibt sich ein konkreter Verbesserungsvorschlag: die Gruppenspalte nur bei Spielplänen mit Gruppenzuordnung anzeigen.

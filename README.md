@@ -227,7 +227,7 @@ Die Foliennummern beziehen sich auf die [23 Seiten des ursprünglichen Entwurfs]
 
 ### 3.5 Validate
 
-- **Getestete Version:** Test vom 16.12.2026, Stand `7ac333d`. Siehe [Projektübersicht](#projektübersicht--zugänge). Die aktuelle App enthält inzwischen weitere Änderungen.
+- **Getestete Version:** Klassentest mit P01–P04 vom 16.12.2026, Stand `7ac333d`. Siehe [Projektübersicht](#projektübersicht--zugänge). Die aktuelle App enthält inzwischen weitere Änderungen.
 - **Ziele der Prüfung:** Finden neue Nutzerinnen und Nutzer ein Turnier und dessen Sieger? Können sie ein Turnier vorbereiten, Ergebnisse publizieren und ein Team per Code anmelden?
 - **Vorgehen:** Moderierte Einzeltests vor Ort in der Prototyping-Übung der ZHAW. Die Teilnehmenden erhielten schriftliche Aufgaben. Pro Person standen ungefähr zehn Minuten zur Verfügung.
 - **Stichprobe:** Vier Mitstudierende (P01–P04). Die Ergebnisse lassen sich nur bedingt auf ehrenamtliche Turnierleitungen übertragen.
@@ -241,7 +241,7 @@ Die Foliennummern beziehen sich auf die [23 Seiten des ursprünglichen Entwurfs]
   - **Niedrig (I6–I8)** – Das Schliessen-Symbol wurde ausgerichtet und der Pfeil durch eine Lupe ersetzt. Das Schwarz-Weiss-Design blieb wegen der unterschiedlichen Rückmeldungen erhalten.
   - **Zusatzidee (I9)** – Die animierte Siegerehrung ist in Kapitel 4.1.7 beschrieben.
 
-**Privater Nachtest:** Eine weitere Person (P05) bearbeitete alle fünf Aufgaben. Sie verstand den Liga-Modus sofort. Beim Einstieg begann sie zunächst beim Login und korrigierte ihr zu kurzes Passwort selbst. Sie wünschte sich eine Hervorhebung des ersten Tabellenplatzes und hinterfragte die leere Gruppenspalte im Liga-PDF. [Beobachtungen zu allen fünf Aufgaben](docs/evaluation/auswertung.md#privater-nachtest-mit-p05)
+**Privater Nachtest:** Am 18.12.2026 bearbeitete P05 alle fünf Aufgaben. Sie verstand den Liga-Modus sofort. Beim Einstieg begann sie zunächst beim Login und korrigierte ihr zu kurzes Passwort selbst. Sie wünschte sich eine Hervorhebung des ersten Tabellenplatzes und hinterfragte die leere Gruppenspalte im Liga-PDF. [Beobachtungen zu allen fünf Aufgaben](docs/evaluation/auswertung.md#privater-nachtest-mit-p05)
 
 ## 4. Erweiterungen [Optional]
 
