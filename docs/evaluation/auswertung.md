@@ -52,7 +52,7 @@ Für die Aufgaben 2 bis 5 sind die Abschlusszahlen dokumentiert. Für die Regist
 | 1 Account erstellen | nicht separat erfasst | P01 wählte zuerst ein zu kurzes Passwort. P02 versuchte zunächst, sich einzuloggen. |
 | 2 Rückblick | 4 / 4 | P01 nutzte das Suchformular. |
 | 3 Das nächste Vereinsturnier | 4 / 4 | P01 erwartete bei «nein» automatisch erzeugte Teams (I1). |
-| 4 Die ersten Ergebnisse | 4 / 4 | Das Protokoll verweist auf das Missverständnis bei der Teamerfassung (I1). |
+| 4 Die ersten Ergebnisse | 4 / 4 | Keine separate Beobachtung dokumentiert. |
 | 5 Bei einem anderen Verein mitmachen | 4 / 4 | keine |
 
 Zeitbedarf pro Aufgabe wurde nicht gemessen.

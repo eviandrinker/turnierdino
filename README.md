@@ -407,7 +407,7 @@ Die Abgrenzung folgt dem [Vergleich mit dem Mockup](#vom-mockup-zur-anwendung). 
 ## 5. Projektorganisation [Optional]
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). `src/routes` (Seiten, API), `src/lib` (Logik, Komponenten), `src/lib/server` (DB, Auth), `tests`, `docs`
 - **Issue-Management:** Die [Issue-Liste](docs/evaluation/auswertung.md#issue-liste) verbindet jede Beobachtung mit einer anonymisierten Quelle, dem Schweregrad und dem Entscheid. Die Änderungen I1–I7 sind in `aa91940` zusammengefasst. I8 blieb bewusst unverändert. Die optionale Siegerehrung I9 folgte separat in `a1307c0`.
-- **Commit-Praxis:** Ein Commit pro Funktion, Conventional Commits (`feat:`, `docs:`, `chore:`, `refactor:`)
+- **Commit-Praxis:** Ich bündelte zusammengehörige Änderungen in thematischen Commits und verwendete Präfixe wie `feat:`, `fix:` und `docs:`.
 
 ## 6. KI-Deklaration
 Im Projekt wurde KI eingesetzt. Laufendes Protokoll: [ki-einsatz.md](ki-einsatz.md)
@@ -415,7 +415,7 @@ Im Projekt wurde KI eingesetzt. Laufendes Protokoll: [ki-einsatz.md](ki-einsatz.
 ### 6.1 KI-Tools
 - **Eingesetzte Tools**:
   - Claude (Anthropic), Chat, Claude Opus 5.5: Ideenfindung, Recherche, Prompts, Fehlersuche, Textentwürfe
-  - OpenAI Codex in VS Code, GPT-6 Astra (light): Implementierung
+  - OpenAI Codex in VS Code, GPT-6 Astra (light): Implementierung, Entwürfe für die Usability-Tests, Überarbeitung der Dokumentation und Abgleich mit dem Bewertungsraster
   - Claude Code, Claude Opus 5.5 (medium): Implementierung
   - Claude Code, Claude Sonnet 5.5: Überarbeitung der Dokumentation, GitHub-Actions-Workflows für CI und CodeQL, Sicherheitsprüfung und Login-Sperre
   - ChatGPT (chatgpt.com), GPT-6: Logo

@@ -9,7 +9,7 @@ Grundlage für Kapitel 6 «KI-Deklaration» der README. Wird laufend ergänzt.
 | Tool | Modell / Variante | Wofür |
 |---|---|---|
 | Claude (Anthropic), Chat | Claude Opus 5.5 | Ideenfindung, Recherche, Aufträge für die Coding-Agenten formulieren, Fehlersuche, Textentwürfe (Abgaben, README) |
-| OpenAI Codex in VS Code | GPT-6 Astra, Stufe light | Implementierung |
+| OpenAI Codex in VS Code | GPT-6 Astra, Stufe light | Implementierung, Vorbereitung der Evaluation, Überarbeitung der Projektdokumentation und Abgleich mit dem Bewertungsraster |
 | Claude Code | Claude Opus 5.5, Stufe medium | Implementierung, hat abgebrochene Arbeit von Codex fortgesetzt |
 | Claude Code | Claude Sonnet 5.5 | Überarbeitung der Dokumentation (Erweiterungen gestrafft, Screenshots eingebunden), GitHub-Actions-Workflows für CI und CodeQL, Sicherheitsprüfung und Login-Sperre, Fehlerbehebung in der Suche, Anmelde-Modal, Screenshots eingebunden, nachträglicher Variantenvergleich aus den Skizzen |
 | ChatGPT (chatgpt.com) | GPT-6, Bildgenerierung | Dino-Logo |
@@ -20,9 +20,9 @@ Grundlage für Kapitel 6 «KI-Deklaration» der README. Wird laufend ergänzt.
 | Understand & Define (Woche 8) | ja | Ideen besprochen, Recherche zu bestehenden Tools, Entwurf der Abgabe; Problemräume und Wahl des Themas von mir. [Rechercheprompt und Einordnung](#rechercheprompt-woche-8) |
 | Methodik (Woche 9) | ja | Die SOLL-User-Journey wurde mit Unterstützung von Claude (Anthropic) erstellt und anschliessend überprüft. Der Hinweis steht auf Seite 5 der Wochenabgabe. |
 | PowerPoint-Mockup (Woche 10) | keine KI für das Mockup | Mockup selbst in PowerPoint erstellt. Den Begleittext zu Designentscheiden und Workflow-Diagrammen mit Claude ausformuliert. |
-| Prototype (Woche 11 ff.) | ja | Code grösstenteils von Coding-Agenten; Aufträge, Reihenfolge, Produktentscheide und Tests von mir |
+| Prototype (Woche 11 ff.) | ja | Ich legte die fachlichen Regeln und erwarteten Ergebnisse fest. Die Coding-Agenten erstellten grosse Teile des Codes und der automatisierten Tests. Ich prüfte ausgewählte Abläufe im Browser und kontrollierte die gespeicherten Daten in MongoDB Compass. |
 | Dokumentation | ja | README-Entwurf mit Claude, von mir geprüft und ergänzt. Codex strukturierte die eingereichten Aufgaben aus Woche 8 und 9 für die Projektdokumentation. |
-| Validate (Woche 14) | ja | Ich führte die Tests mit Mitstudierenden durch. Codex bereitete die bereitgestellten Aufgaben und Beobachtungen für die Dokumentation auf und setzte die ausgewählten Verbesserungen um. |
+| Validate (Woche 14) | ja | Codex entwarf Szenarien, Zeitplan, Nachfragen und Beobachtungsbogen. Die Aufgaben überarbeitete ich gemeinsam mit Codex. Ich führte die Tests mit vier Mitstudierenden durch. Anschliessend half Codex, meine Beobachtungen zu dokumentieren, und setzte die ausgewählten Verbesserungen um. |
 
 ### Rechercheprompt Woche 8
 
@@ -47,7 +47,7 @@ Die Antwort nannte unter anderem Excel, Tournify, TurnierBuilder und Challonge. 
 4. Selbst im Browser testen (Desktop und Handy-Ansicht) und Daten in MongoDB Compass kontrollieren
 5. Erst dann committen und pushen
 
-**Warum so:** Die Agenten haben keinen Zugriff auf meine echte Datenbank und haben die Oberfläche meist nicht im Browser angeschaut. Ohne eigenen Test wären Fehler unbemerkt in die Commits gekommen. Ein Commit pro Funktion macht die Arbeitsweise im Repository nachvollziehbar.
+**Warum so:** Die Agenten haben keinen Zugriff auf meine echte Datenbank und haben die Oberfläche meist nicht im Browser angeschaut. Ohne eigenen Test wären Fehler unbemerkt in die Commits gekommen. Thematische Commits machen zusammengehörige Änderungen im Repository nachvollziehbar.
 
 ## Konkrete Situationen
 
