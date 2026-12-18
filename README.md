@@ -239,7 +239,9 @@ Die Foliennummern beziehen sich auf die [23 Seiten des ursprünglichen Entwurfs]
   - **Hoch (I1)** – Zwei Auswahlkarten benennen jetzt, wer die Teams erfasst. Die bisherige Frage konnte dazu führen, dass die Turnierleitung den falschen Ablauf wählte.
   - **Mittel (I2–I5)** – Kurze Moduserklärungen, eine sichtbare Passwortregel und ein eigener Registrierungsbutton erleichtern den Einstieg. «Alle» zeigt auch eigene Teilnahmen mit dem Teamnamen.
   - **Niedrig (I6–I8)** – Das Schliessen-Symbol wurde ausgerichtet und der Pfeil durch eine Lupe ersetzt. Das Schwarz-Weiss-Design blieb wegen der unterschiedlichen Rückmeldungen erhalten.
-  - **Zusatzidee (I9)** – Die animierte Siegerehrung ist in Kapitel 4.1.7 beschrieben. Ein Nachtest der Änderungen steht aus.
+  - **Zusatzidee (I9)** – Die animierte Siegerehrung ist in Kapitel 4.1.7 beschrieben.
+
+**Privater Nachtest:** Eine weitere Person (P05) bearbeitete alle fünf Aufgaben. Sie verstand den Liga-Modus sofort. Beim Einstieg begann sie zunächst beim Login und korrigierte ihr zu kurzes Passwort selbst. Sie wünschte sich eine Hervorhebung des ersten Tabellenplatzes und hinterfragte die leere Gruppenspalte im Liga-PDF. [Beobachtungen zu allen fünf Aufgaben](docs/evaluation/auswertung.md#privater-nachtest-mit-p05)
 
 ## 4. Erweiterungen [Optional]
 

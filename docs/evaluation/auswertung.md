@@ -89,7 +89,7 @@ Schweregrad nach Nielsen: 0 = kein Problem, 1 = kosmetisch, 2 = klein, 3 = gross
 
 ## Umsetzung nach der Evaluation
 
-Die Beobachtungen oben beziehen sich auf den Test vom 16.12.2026. Die folgenden Änderungen wurden danach umgesetzt. Ihre Wirkung wurde noch nicht mit Testpersonen überprüft.
+Die Beobachtungen oben beziehen sich auf den Test vom 16.12.2026. Die folgenden Änderungen wurden danach umgesetzt. Beobachtungen zur überarbeiteten Version stehen im Abschnitt [Privater Nachtest mit P05](#privater-nachtest-mit-p05).
 
 | ID | Änderung | Prüffrage für einen Nachtest |
 |---|---|---|
@@ -107,10 +107,28 @@ Das bestehende Schwarz-Weiss-Design bleibt erhalten (I8). Die Rückmeldungen zum
 
 Für den Vereinscup aus Aufgabe 3 gilt die Vorgabe, dass jedes Team einmal gegen jedes andere spielt. Genau dieser Satz steht auf der Karte «Liga». Bei vier Teams zeigt die [Vorschau](../../src/lib/tournament-rules.js) sechs Spiele insgesamt und drei Spiele pro Team. So kann die Turnierleitung ihre Auswahl vor dem nächsten Schritt überprüfen.
 
-Die [Tests zur Moduswahl](../../tests/creation-rules.test.js) prüfen die Zahlen für die drei Spielmodi. Ob die Erklärungen verständlich sind, bleibt eine Frage für den Nachtest.
+Die [Tests zur Moduswahl](../../tests/creation-rules.test.js) prüfen die Zahlen für die drei Spielmodi. Im privaten Nachtest verstand P05 den Liga-Modus auf Anhieb.
 
 ### Siegerehrung nach dem letzten Resultat (I9)
 
 P03 wünschte sich eine Animation für das Siegerteam. Die [Siegerehrung](../../src/lib/components/Award.svelte) startet beim Turnierabschluss auf der Turnierseite und in der Beameransicht. Beim späteren Öffnen eines abgeschlossenen Turniers bleibt das Ergebnis für den Rückblick aus Aufgabe 2 sofort zugänglich. Das Pokalsymbol «Siegerehrung abspielen» spielt die Szene auf dem jeweiligen Gerät erneut ab.
 
 **Vorschlag für den Nachtest** – Das letzte Resultat bei geöffneter Beameransicht erfassen. Erkennt das Publikum das Siegerteam aus der Distanz? Kann die Turnierleitung die Ehrung auf dem Beamer wiederholen und vorzeitig schliessen? Den Ablauf zusätzlich mit reduzierter Bewegung prüfen.
+
+## Privater Nachtest mit P05
+
+Nach der Überarbeitung bearbeitete eine Person aus meinem privaten Umfeld (P05) dieselben fünf Aufgaben. Die Kennzahlen oben beziehen sich weiterhin auf den ursprünglichen Klassentest.
+
+| Aufgabe | Beobachtung |
+|---|---|
+| 1 – Konto erstellen | P05 begann beim Login. Erst beim Tippen fiel ihr auf, dass sie sich registrieren musste. Ihr erstes Passwort hatte vier Zeichen. Sie korrigierte die Eingabe auf acht Zeichen und schloss die Registrierung ohne Hilfe ab. |
+| 2 – Rückblick | P05 ermittelte das richtige Siegerteam ohne Hilfe. |
+| 3 – Vereinsturnier vorbereiten | Sie verstand den Liga-Modus auf Anhieb und schloss die gesamte Vorbereitung ohne Hilfe ab. |
+| 4 – Erste Ergebnisse | Sie erfasste die Ergebnisse, bestimmte die Tabellenführung und wechselte ohne Hilfe zum nächsten Spieltag. |
+| 5 – Beitreten | Sie fügte den Beitrittscode mit Ctrl+V ein. Der Beitritt funktionierte. Ob Hilfe nötig war, wurde für diese Aufgabe nicht festgehalten. |
+
+**Vergleich mit dem Klassentest.** Wie P02 begann P05 beim Login. Wie P01 versuchte sie zuerst ein zu kurzes Passwort. Trotz überarbeiteter Oberfläche kamen beide Einstiegshürden erneut vor. P05 konnte sie selbst überwinden. Die Moduswahl gelang ihr direkt, und auch die Teamerfassung gelang ohne Hilfe. Ihre genaue Erwartung bei der Auswahl der Teamerfassung wurde nicht protokolliert.
+
+**Tabelle.** P05 öffnete die vergrösserte Tabelle über das Plus-Symbol. Sie erwartete, dass der erste Platz wie im Präsentationsmodus farblich hervorgehoben wird. Als mögliche Verbesserung bietet sich eine einheitliche Hervorhebung der führenden Mannschaft an.
+
+**PDF-Spielplan.** P05 lud den Spielplan herunter und beschrieb ihn als «clean». Beim Liga-Turnier mit vier Teams fragte sie, weshalb die Spalte «Gruppe» erscheint, obwohl dort nur «–» steht. Daraus ergibt sich ein konkreter Verbesserungsvorschlag: die Gruppenspalte nur bei Spielplänen mit Gruppenzuordnung anzeigen.
